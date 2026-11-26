@@ -223,6 +223,9 @@ const
     await import(
       "./lib/common");
 const
+  _address_section_get =
+    _common_module._address_section_get;
+const
   _cache_dir_check =
     _common_module._cache_dir_check;
 const
@@ -246,7 +249,9 @@ const
 const
   _namespace_get =
     _common_module._namespace_get;
-  
+const
+  _network_id_get =
+    _common_module._network_id_get;
 const
   _check_module =
     await import(
@@ -569,97 +574,6 @@ async function
       _error);
     throw _error;
   }
-}
-
-function
-  _address_section_get(
-    _uri,
-    _position) {
-  let
-    _msg,
-    _uri_array_reverse;
-  const
-    _uri_type =
-      typeof(
-        _uri);
-  if ( _uri_type != "string" ) {
-    const
-      _msg =
-        `Unknown type '${_uri_type}' ` +
-        `for uri '${_uri}'.`;
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
-  }
-  try {
-    _uri_array_reverse =
-      _uri.split("/").reverse();
-  }
-  catch(
-    _error) {
-    _msg =
-      "Error splitting URI " +
-      `'${_uri}'.`;
-    _msg_error(
-      _msg,
-      0);
-    _echo2(
-      _error);
-    throw _error;
-  }
-  return _uri_array_reverse[
-           _position];
-}
-
-function
-  _namespace_get(
-    _uri) {
-  let
-    _namespace;
-  try {
-    _namespace =
-      _address_section_get(
-        _uri,
-        1);
-  }
-  catch(
-    _error) {
-    const
-      _msg =
-        "Error extracting namespace " +
-        `from URI '${_uri}'.`;
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
-  }
-  return _namespace;
-}
-
-function
-  _contract_get(
-    _uri) {
-  let
-    _contract;
-  try {
-    _contract =
-      _address_section_get(
-        _uri,
-        2);
-  }
-  catch(
-    _error) {
-    const
-    _msg =
-      "Error extracting contract address " +
-      `from URI '${_uri}'.`;
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
-  }
-  return _contract;
 }
 
 function
