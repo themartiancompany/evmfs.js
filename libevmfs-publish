@@ -1761,6 +1761,7 @@ export {
   _encoding_type_check,
   _encoding_skip_check,
   _evmfs_publish,
+  _file_encode,
   _hash_get,
   _index_module,
   _input_files_auto_detect,
@@ -1788,6 +1789,8 @@ export {
 //     _encoding_skip_check,
 //   _evmfs_publish:
 //     _evmfs_publish,
+//   _file_encode:
+//     _file_encode,
 //   _index_module:
 //     _index_module,
 //   _lengthlock_module:

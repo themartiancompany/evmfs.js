@@ -276,9 +276,6 @@ const
     await _require(
       "encoding-tools");
 const
-  _bin2txt =
-    _encoding_tools_module._bin2txt;
-const
   _txt2bin =
     _encoding_tools_module._txt2bin;
 
@@ -893,98 +890,6 @@ async function
         _chunk_length
       ]);
   return _tmp_dir;
-}
-
-async function
-  _file_encode(
-    _file,
-    _sum,
-    _encoding_format,
-    _chunk_length,
-    _cache_dir) {
-  let
-    _chunks,
-    _chunks_total,
-    _msg;
-  const
-    _buffer_size_bytes =
-      "2000000"; // 2MB
-  const
-    _amount_only =
-      "n";
-  _chunk_length =
-    String(
-      _chunk_length);
-  const
-    _output_dir =
-      _path_join([
-        _cache_dir,
-        _sum,
-        "publish",
-        _encoding_format,
-        _chunk_length
-      ]);
-  if ( ! _dir_exists(
-          _output_dir) ) {
-    const
-      _mkdir_opts = {
-        "recursive":
-          true
-      };
-    _mkdir(
-      _output_dir,
-      _mkdir_opts);
-  }
-  const
-    _out =
-      _path_join([
-        _output_dir,
-        `${_sum}.base64`
-      ]);
-  _msg =
-    "Chunking files.";
-  const
-    _encoding_type =
-      "memory";
-  _msg_info(
-    _msg);
-  const
-    _bin2txt_args = [
-      _file,
-      _out,
-      _encoding_format,
-      _chunk_length,
-      _buffer_size_bytes,
-      _amount_only,
-      _encoding_type
-    ];
-  try {
-    [ _chunks_total,
-      _chunks ] =
-      await _bin2txt.apply(
-        null,
-        _bin2txt_args);
-  }
-  catch(
-    _error) {
-    _msg =
-      "Error running '_bin2txt' " +
-      "arguments:";
-    _msg_error(
-      _msg,
-      0);
-    _echo2(
-      _bin2txt_args);
-    _echo2(
-      _error);
-    throw _error;
-  }
-  _msg =
-    `Found '${_chunks_total}' ` +
-    "encoded chunks.";
-  _msg_info(
-    _msg);
-  return _chunks;
 }
 
 async function
