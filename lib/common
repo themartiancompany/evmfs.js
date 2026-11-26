@@ -1646,6 +1646,118 @@ function
         0]);
 }
 
+async function
+  _work_dir_setup(
+    _cache_dir,
+    _sum,
+    _encoding_type,
+    _chunk_length) {
+  let
+    _msg;
+  const
+    _publish_dir =
+      _path_join([
+        _cache_dir,
+        _sum,
+        "publish"]);
+  const
+    _encoding_type_check_args = [
+      _encoding_type,
+      _cache_dir,
+      _sum
+    ];
+  try {
+    _encoding_type =
+      await _encoding_type_check.apply(
+        null,
+        _encoding_type_check_args);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_encoding_type_check' " +
+      "with arguments:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _encoding_type_check_args);
+    _echo2(
+      _error);
+    throw _error;
+  }
+  const
+    _cache_dir_check_args = [
+      _cache_dir,
+    ];
+  try {
+    _cache_dir =
+      await _cache_dir_check.apply(
+        null,
+        _cache_dir_check_args);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_cache_dir_check' " +
+      "with arguments:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _cache_dir_check_args);
+    _echo2(
+      _error);
+    throw _error;
+  }
+  const
+    _encoding_lengths_dir =
+      _path_join([
+        _publish_dir,
+        _encoding_type
+      ]);
+  const
+    _chunk_length_check_args = [
+      _chunk_length,
+      _encoding_lengths_dir
+    ];
+  try {
+    _chunk_length =
+      await _chunk_length_check.apply(
+        null,
+        _chunk_length_check_args);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_chunk_length_check' " +
+      "arguments:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _chunk_length_check_args);
+    throw _error;
+  }
+  // const
+  //   _encodings =
+  //     await _ls(
+  //       _publish_dir);
+  _chunk_length =
+    String(
+      _chunk_length);
+  const
+    _tmp_dir =
+      _path_join([
+        _cache_dir,
+        _sum,
+        "publish",
+        _encoding_type,
+        _chunk_length
+      ]);
+  return _tmp_dir;
+}
+
 export {
   _address_section_get,
   _buffer_length_check,
@@ -1665,15 +1777,17 @@ export {
   _index_end_check,
   _input_data_check,
   _method_object_check,
-  _namespace_get,
-  _network_id_get,
   _msg_info_chunk_get,
   _msg_info_chunk_got,
   _msg_info_chunk_published,
   _msg_info_chunk_published_already,
+  _namespace_check,
+  _namespace_get,
+  _network_id_get,
   _url_parse_common,
   _url_parse_evmfs_get,
-  _url_parse_evmfs_publish
+  _url_parse_evmfs_publish,
+  _work_dir_setup
 };
 
 // module.exports = {
@@ -1728,5 +1842,7 @@ export {
 //   _url_parse_evmfs_get:
 //     _url_parse_evmfs_get,
 //   _url_parse_evmfs_publish:
-//     _url_parse_evmfs_publish
+//     _url_parse_evmfs_publish,
+//   _work_dir_setup:
+//     _work_dir_setup
 // };

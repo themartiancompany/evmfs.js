@@ -179,6 +179,12 @@ const
   _evmfs_get =
     _libevmfs_get_module._evmfs_get;
 const
+  _hash_check =
+    _libevmfs_get_module._hash_check;
+const
+  _hash_type_check =
+    _libevmfs_get_module._hash_type_check;
+const
   _input_uris_auto_detect =
     _libevmfs_get_module._input_uris_auto_detect;
 const
@@ -253,11 +259,17 @@ const
   _index_end_check =
     _common_module._index_end_check;
 const
+  _namespace_check =
+    _common_module._namespace_check;
+const
   _namespace_get =
     _common_module._namespace_get;
 const
   _network_id_get =
     _common_module._network_id_get;
+const
+  _work_dir_setup =
+    _common_module._work_dir_setup;
 const
   _check_module =
     await import(
@@ -359,38 +371,6 @@ const
     _encoding_tools_module._txt2bin;
 
 function
-  _call_timeout_auto_detect() {
-  let
-    _call_timeout,
-    _msg;
-  const
-    _target_command =
-      _get(
-        "target",
-        "command");
-  if ( _target_command === "get" ) {
-    _call_timeout =
-      3000;
-  }
-  else if ( _target_command === "publish" ) {
-    _call_timeout =
-      60000;
-  }
-  else {
-    _msg =
-      `Unknown command '${_target_command}'.`;
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
-  }
-  _override_set(
-    "call",
-    "timeout",
-    _call_timeout);
-}
-
-function
   _call_auth_auto_detect() {
   let
     _call_auth,
@@ -423,22 +403,49 @@ function
 }
 
 function
-  _tasks_parallel_auto_detect() {
+  _call_method_auto_detect() {
   let
-    _msg,
-    _tasks_parallel;
+    _call_method;
   const
     _target_command =
       _get(
         "target",
         "command");
   if ( _target_command === "get" ) {
-    _tasks_parallel =
-      1;
+    _call_method =
+      "standalone";
   }
   else if ( _target_command === "publish" ) {
-    _tasks_parallel =
-      1;
+    _call_method =
+      "library";
+  }
+  else {
+    _call_method =
+      "library";
+  }
+  _override_set(
+    "call",
+    "method",
+    _call_method);
+}
+
+function
+  _call_timeout_auto_detect() {
+  let
+    _call_timeout,
+    _msg;
+  const
+    _target_command =
+      _get(
+        "target",
+        "command");
+  if ( _target_command === "get" ) {
+    _call_timeout =
+      3000;
+  }
+  else if ( _target_command === "publish" ) {
+    _call_timeout =
+      60000;
   }
   else {
     _msg =
@@ -449,9 +456,9 @@ function
     throw _msg;
   }
   _override_set(
-    "tasks",
-    "parallel",
-    _tasks_parallel);
+    "call",
+    "timeout",
+    _call_timeout);
 }
 
 async function
@@ -582,356 +589,9 @@ async function
   }
 }
 
-function
-  _network_id_get(
-    _uri) {
-  let
-    _network_id;
-  try {
-    _network_id =
-      _address_section_get(
-        _uri,
-        3);
-  }
-  catch(
-    _error) {
-    const
-      _msg =
-        "Error extracting network id " +
-        `from URI '${_uri}'.`;
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
-  }
-  return _network_id;
-}
-
-function
-  _hash_type_check(
-    _hash_type) {
-  let
-    _hash_type_get,
-    _msg;
-  _hash_type_get =
-    false;
-  const
-    _default =
-      "sha256sum";
-  const
-    _hash_type_type =
-      typeof(
-        _hash_type);
-  if ( _hash_type_type === "undefined" ) {
-    _msg =
-      "Hash type undefined, setting " +
-      `default type '${_default}'.`;
-    _msg_info(
-      _msg);
-    _hash_type_get =
-      true;
-  }
-  else if ( _hash_type_type === "string" ) {
-    if ( _hash_type.length < 1 ) {
-      _msg =
-        "Hash type is an empty, setting " +
-        `default type '${_default}'.`;
-      _msg_info(
-        _msg);
-      _hash_type_get =
-        true;
-    }
-    else {
-      if ( _hash_type === "sha256sum" ) {
-        true;
-      }
-      else if ( _hash_type === "sha512sum" ) {
-        true;
-      }
-      else {
-        _msg =
-          `Unknown hash type '${_hash_type}'.`;
-        _msg_error(
-          _msg,
-          0);
-        throw _msg;
-      }
-    }
-  }
-  else {
-    _msg =
-      `Unknown type '${_hash_type_type}' ` +
-      `for variable 'hash type'.`;
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
-  }
-  if ( _hash_type_get ) {
-    _hash_type =
-      _default;
-  }
-  return _hash_type;
-}
-
-async function
-  _hash_check(
-    _hash,
-    _hash_type) {
-  let
-    _msg,
-    _re;
-  try {
-    _hash_type =
-      _hash_type_check(
-        _hash_type);
-  }
-  catch(
-    _error) {
-    _msg =
-      "Error checking hash type.";
-    _msg_error(
-      _msg,
-      0);
-    throw _error;
-  }
-  if ( _hash.length < 1 ) {
-    _msg =
-      "Empty URI hash.";
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
-  }
-  if ( _hash_type === "sha256sum" ) {
-    _re =
-      new RegExp(
-        "[a-fA-F0-9]{64}$");
-  }
-  else if ( _hash_type === "sha512sum" ) {
-    _re =
-      new RegExp(
-        "[a-fA-F0-9]{128}$");
-  }
-  else {
-    _msg =
-      "Check for hash type " +
-      `'${_hash_type}' not implemented.`;
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
-  }
-  const
-    _valid =
-      _hash.match(
-        _re);
-  if ( ! _valid ) {
-    _msg =
-      `Hash '${_hash}' ` +
-      `of type '${_hash_type}' ` +
-      "not valid.";
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
-  }
-}
-
 async function
   _evmfs_status() {
   true;
-}
-
-async function
-  _namespace_setup(
-    _namespace,
-    _wallet_seed) {
-  let
-    _msg,
-    _namespace_get;
-  _namespace_get =
-    false;
-  const
-    _namespace_type =
-      typeof(
-        _namespace);
-  if ( _namespace_type === "undefined"  ) {
-    _msg =
-      "Namespace is undefined, setting " +
-      "own.";
-    _msg_info(
-      _msg);
-    _namespace_get =
-      true;
-  }
-  if ( _namespace_type === "string"  ) {
-    if ( _namespace.length < 1 ) {
-      _msg =
-        "Namespace is an empty string, " +
-        "setting own.";
-      _msg_info(
-        _msg);
-      _namespace_get =
-        true;
-    }
-  }
-  else if ( _namespace_type === "object"  ) {
-    _msg =
-      "Seed system support is for a later version.";
-    _msg_info(
-      _msg);
-    _namespace_get =
-      true;
-  }
-  else {
-    _msg =
-      `Unknown type '${_namespace_type}' for ` +
-      "namespace variable.";
-    _msg_error(
-      _msg,
-      0);
-  }
-  if ( _namespace_get ) {
-    const
-      _address_get_args = [
-        _wallet_seed,
-        "",                  // network
-        "",                  // api key
-        "",                  // chain id
-        "",                  // chain name
-        ""                   // output file
-      ];
-    try {
-      _namespace =
-        await _address_get.apply(
-          null,
-          _address_get_args);
-    }
-    catch(
-      _error) {
-      _msg =
-        "Error getting address for " +
-        "own address.";
-      _msg_error(
-        _msg,
-        0);
-      throw _error;
-    }
-  }
-  return _namespace;
-}
-
-async function
-  _work_dir_setup(
-    _cache_dir,
-    _sum,
-    _encoding_type,
-    _chunk_length) {
-  let
-    _msg;
-  const
-    _publish_dir =
-      _path_join([
-        _cache_dir,
-        _sum,
-        "publish"]);
-  const
-    _encoding_type_check_args = [
-      _encoding_type,
-      _cache_dir,
-      _sum
-    ];
-  try {
-    _encoding_type =
-      await _encoding_type_check.apply(
-        null,
-        _encoding_type_check_args);
-  }
-  catch(
-    _error) {
-    _msg =
-      "Error running '_encoding_type_check' " +
-      "with arguments:";
-    _msg_error(
-      _msg,
-      0);
-    _echo2(
-      _encoding_type_check_args);
-    _echo2(
-      _error);
-    throw _error;
-  }
-  const
-    _cache_dir_check_args = [
-      _cache_dir,
-    ];
-  try {
-    _cache_dir =
-      await _cache_dir_check.apply(
-        null,
-        _cache_dir_check_args);
-  }
-  catch(
-    _error) {
-    _msg =
-      "Error running '_cache_dir_check' " +
-      "with arguments:";
-    _msg_error(
-      _msg,
-      0);
-    _echo2(
-      _cache_dir_check_args);
-    _echo2(
-      _error);
-    throw _error;
-  }
-  const
-    _encoding_lengths_dir =
-      _path_join([
-        _publish_dir,
-        _encoding_type
-      ]);
-  const
-    _chunk_length_check_args = [
-      _chunk_length,
-      _encoding_lengths_dir
-    ];
-  try {
-    _chunk_length =
-      await _chunk_length_check.apply(
-        null,
-        _chunk_length_check_args);
-  }
-  catch(
-    _error) {
-    _msg =
-      "Error running '_chunk_length_check' " +
-      "arguments:";
-    _msg_error(
-      _msg,
-      0);
-    _echo2(
-      _chunk_length_check_args);
-    throw _error;
-  }
-  // const
-  //   _encodings =
-  //     await _ls(
-  //       _publish_dir);
-  _chunk_length =
-    String(
-      _chunk_length);
-  const
-    _tmp_dir =
-      _path_join([
-        _cache_dir,
-        _sum,
-        "publish",
-        _encoding_type,
-        _chunk_length
-      ]);
-  return _tmp_dir;
 }
 
 async function
@@ -1102,31 +762,38 @@ async function
 }
 
 function
-  _call_method_auto_detect() {
+  _tasks_parallel_auto_detect() {
   let
-    _call_method;
+    _msg,
+    _tasks_parallel;
   const
     _target_command =
       _get(
         "target",
         "command");
   if ( _target_command === "get" ) {
-    _call_method =
-      "standalone";
+    _tasks_parallel =
+      1;
   }
   else if ( _target_command === "publish" ) {
-    _call_method =
-      "library";
+    _tasks_parallel =
+      1;
   }
   else {
-    _call_method =
-      "library";
+    _msg =
+      `Unknown command '${_target_command}'.`;
+    _msg_error(
+      _msg,
+      0);
+    throw _msg;
   }
   _override_set(
-    "call",
-    "method",
-    _call_method);
+    "tasks",
+    "parallel",
+    _tasks_parallel);
 }
+
+
 
 // ES6 module export
 
@@ -1152,13 +819,14 @@ export {
   _get_module,
   _hash_check,
   _hash_get,
+  _hash_type_check,
   _index_module,
   _input_files_auto_detect,
   _input_uris_auto_detect,
   _lengthlock_module,
   _lock_module,
+  _namespace_check,
   _namespace_get,
-  _namespace_setup,
   _output_files_auto_detect,
   _network_id_get,
   _publish_module,
@@ -1194,6 +862,12 @@ export {
 //     _deployments_dir_auto_detect,
 //   _evmfs:
 //     _evmfs,
+//   _hash_check:
+//     _hash_check,
+//   _hash_get:
+//     _hash_get,
+//   _hash_type_check;
+//     _hash_type_check,
 //   _index_module:
 //     _index_module,
 //   _lengthlock_module:
@@ -1202,6 +876,8 @@ export {
 //     _lock_module,
 //   _get_module:
 //     _get_module,
+//   _namespace_get:
+//     _namespace_check,
 //   _publish_module:
 //     _publish_module,
 //   _publish_bulk_module:
