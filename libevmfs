@@ -835,6 +835,7 @@ export {
   _resource_length_get,
   _tasks_parallel_auto_detect,
   _verify_module,
+  _work_dir_setup
 };
 
 // Common JS exports
@@ -890,4 +891,6 @@ export {
 //     _tasks_parallel_auto_detect,
 //   _verify_module:
 //     _verify_module,
+//   _work_dir_setup:
+//     _work_dir_setup
 // };
