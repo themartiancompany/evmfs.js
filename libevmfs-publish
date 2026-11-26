@@ -182,6 +182,9 @@ const
   _index_end_check =
     _common_module._index_end_check;
 const
+  _namespace_check =
+    _common_module._namespace_check;
+const
   _check_module =
     await import(
       "./lib/check");
@@ -342,56 +345,6 @@ function
 }
 
 function
-  _namespace_get(
-    _uri) {
-  let
-    _namespace;
-  try {
-    _namespace =
-      _address_section_get(
-        _uri,
-        1);
-  }
-  catch(
-    _error) {
-    const
-      _msg =
-        "Error extracting namespace " +
-        `from URI '${_uri}'.`;
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
-  }
-  return _namespace;
-}
-
-function
-  _contract_get(
-    _uri) {
-  let
-    _contract;
-  try {
-    _contract =
-      _address_section_get(
-        _uri,
-        2);
-  }
-  catch(
-    _error) {
-    const
-    _msg =
-      "Error extracting contract address " +
-      `from URI '${_uri}'.`;
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
-  }
-  return _contract;
-}
-
-function
   _network_id_get(
     _uri) {
   let
@@ -481,303 +434,6 @@ function
       _default;
   }
   return _hash_type;
-}
-
-async function
-  _hash_check(
-    _hash,
-    _hash_type) {
-  let
-    _msg,
-    _re;
-  try {
-    _hash_type =
-      _hash_type_check(
-        _hash_type);
-  }
-  catch(
-    _error) {
-    _msg =
-      "Error checking hash type.";
-    _msg_error(
-      _msg,
-      0);
-    throw _error;
-  }
-  if ( _hash.length < 1 ) {
-    _msg =
-      "Empty URI hash.";
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
-  }
-  if ( _hash_type === "sha256sum" ) {
-    _re =
-      new RegExp(
-        "[a-fA-F0-9]{64}$");
-  }
-  else if ( _hash_type === "sha512sum" ) {
-    _re =
-      new RegExp(
-        "[a-fA-F0-9]{128}$");
-  }
-  else {
-    _msg =
-      "Check for hash type " +
-      `'${_hash_type}' not implemented.`;
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
-  }
-  const
-    _valid =
-      _hash.match(
-        _re);
-  if ( ! _valid ) {
-    _msg =
-      `Hash '${_hash}' ` +
-      `of type '${_hash_type}' ` +
-      "not valid.";
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
-  }
-}
-
-async function
-  _contract_setup(
-    _contract_address,
-    _target_networks,
-    _fs_version,
-    _user_level,
-    _configuration_format,
-    _deployments_dir) {
-  let
-    _address,
-    _contract_address_get,
-    _contract_type,
-    _contracts_candidates,
-    _msg,
-    _network;
-  _contract_address_get =
-    false;
-  const
-    _contract_address_type =
-      typeof(
-        _contract_address);
-  if ( _contract_address_type === "string" ) {
-    if ( _contract_address.length < 1 ) {
-      _msg =
-        "No EVMFS contract address specified, " +
-        "inferring it automatically.";
-      _msg_info(
-        _msg);
-      _contract_address_get =
-        true;
-    }
-  }
-  else {
-    _msg =
-      `Unknown type '${_contract_address_type}' for ` +
-      "variable contract address.";
-    _msg_warning(
-      _msg);
-  }
-  if ( _contract_address_get ) {
-    const
-      _target_app =
-        "evmfs";
-    const
-      _evm_contract_deployment_address_args = [
-        _target_networks,
-        _target_networks,
-        "n",                 // all networks
-        _target_app,
-        "FileSystem",
-        _fs_version,
-        _user_level,
-        _configuration_format,
-        _deployments_dir
-      ];
-    try {
-      const
-        _global =
-          _global_get();
-      const
-        _quiet =
-          _global[
-            "quiet"];
-      _msg =
-        "Running '_evm_contract_deployment_address' " +
-        "with arguments:";
-      if ( _quiet === "n" ) {
-        _echo(
-          _evm_contract_deployment_address_args);
-      }
-      _contract_address =
-        await _evm_contract_deployment_address.apply(
-          null,
-          _evm_contract_deployment_address_args);
-    }
-    catch(
-      _error) {
-      _msg =
-        "Error locally retrieving " +
-        "contract address.";
-      _msg_error(
-        _msg);
-      _echo2(
-        _error);
-      throw _error;
-    }
-  }
-  else {
-    const
-      _contract_type_get_args = [
-        _contract_address,
-        _fs_version,
-        _target_networks,
-        _user_level,
-        _configuration_format,
-        _deployments_dir
-      ];
-    try {
-      _contracts_candidates =
-        await _contract_type_get.apply(
-          null,
-          _contract_type_get_args);
-    }
-    catch(
-      _error) {
-      _msg =
-        "Error running '_contract_type_get' " +
-        "with arguments:";
-      _msg_error(
-        _msg,
-        0);
-      _echo2(
-        _contract_type_get_args);
-      _echo2(
-        _error);
-      throw _error;
-    }
-  }
-  if ( 1 === _contracts_candidates.length ) {
-    [ _contract_type ] =
-      _contracts_candidates[
-        0];
-  }
-  else if ( 1 < _contracts_candidates.length ) {
-    _msg =
-      "Found more than a contract type, " +
-      "assuming the cross-chain one is the " +
-      "correct one because exist check can be " +
-      "postponed to a future release.";
-    _msg_info(
-      _msg);
-    _echo(
-      _contracts_candidates);
-    _msg_warning(
-      _msg);
-    for ( [ _contract_type,
-            _network,
-            _address ] of _contracts_candidates ) {
-      if ( _address === _contract_address ) {
-        break;
-      }
-    }
-  }
-  return [
-    _contract_address,
-    _contract_type
-  ];
-}
-
-async function
-  _evmfs_status() {
-  true;
-}
-
-async function
-  _namespace_setup(
-    _namespace,
-    _wallet_seed) {
-  let
-    _msg,
-    _namespace_get;
-  _namespace_get =
-    false;
-  const
-    _namespace_type =
-      typeof(
-        _namespace);
-  if ( _namespace_type === "undefined"  ) {
-    _msg =
-      "Namespace is undefined, setting " +
-      "own.";
-    _msg_info(
-      _msg);
-    _namespace_get =
-      true;
-  }
-  if ( _namespace_type === "string"  ) {
-    if ( _namespace.length < 1 ) {
-      _msg =
-        "Namespace is an empty string, " +
-        "setting own.";
-      _msg_info(
-        _msg);
-      _namespace_get =
-        true;
-    }
-  }
-  else if ( _namespace_type === "object"  ) {
-    _msg =
-      "Seed system support is for a later version.";
-    _msg_info(
-      _msg);
-    _namespace_get =
-      true;
-  }
-  else {
-    _msg =
-      `Unknown type '${_namespace_type}' for ` +
-      "namespace variable.";
-    _msg_error(
-      _msg,
-      0);
-  }
-  if ( _namespace_get ) {
-    const
-      _address_get_args = [
-        _wallet_seed,
-        "",                  // network
-        "",                  // api key
-        "",                  // chain id
-        "",                  // chain name
-        ""                   // output file
-      ];
-    try {
-      _namespace =
-        await _address_get.apply(
-          null,
-          _address_get_args);
-    }
-    catch(
-      _error) {
-      _msg =
-        "Error getting address for " +
-        "own address.";
-      _msg_error(
-        _msg,
-        0);
-      throw _error;
-    }
-  }
-  return _namespace;
 }
 
 async function
@@ -1421,26 +1077,26 @@ async function
     [ _target_network ] =
       _target_networks;
   const
-    _namespace_setup_args = [
+    _namespace_check_args = [
       _namespace,
       _wallet_seed
     ];
   try {
     _namespace =
-      await _namespace_setup.apply(
+      await _namespace_check.apply(
         null,
-        _namespace_setup_args);
+        _namespace_check_args);
   }
   catch(
     _error) {
     _msg =
-      "Error running '_namespace_setup' " +
+      "Error running '_namespace_check' " +
       "with arguments:";
     _msg_error(
       _msg,
       0);
     _echo2(
-      _namespace_setup_args);
+      _namespace_check_args);
     _echo2(
       _error);
     throw _error;
@@ -2102,19 +1758,15 @@ export {
   _check_module,
   _chunk_lengths_auto_detect,
   _common_module,
-  _contract_get,
-  _contract_setup,
   _encoding_type_check,
   _encoding_skip_check,
   _evmfs_publish,
-  _hash_check,
   _hash_get,
   _index_module,
   _input_files_auto_detect,
   _lengthlock_module,
   _lock_module,
-  _namespace_get,
-  _namespace_setup,
+  _namespace_check,
   _network_id_get,
   _publish_module,
   _publish_bulk_module,
@@ -2140,6 +1792,8 @@ export {
 //     _index_module,
 //   _lengthlock_module:
 //     _lengthlock_module,
+//   _lock_module:
+//     _lock_module,
 //   _lock_module:
 //     _lock_module,
 //   _publish_module:

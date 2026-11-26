@@ -820,6 +820,85 @@ function
   return _hash;
 }
 
+async function
+  _namespace_check(
+    _namespace,
+    _wallet_seed) {
+  let
+    _msg,
+    _namespace_get;
+  _namespace_get =
+    false;
+  const
+    _namespace_type =
+      typeof(
+        _namespace);
+  if ( _namespace_type === "undefined"  ) {
+    _msg =
+      "Namespace is undefined, setting " +
+      "own.";
+    _msg_info(
+      _msg);
+    _namespace_get =
+      true;
+  }
+  if ( _namespace_type === "string"  ) {
+    if ( _namespace.length < 1 ) {
+      _msg =
+        "Namespace is an empty string, " +
+        "setting own.";
+      _msg_info(
+        _msg);
+      _namespace_get =
+        true;
+    }
+  }
+  else if ( _namespace_type === "object"  ) {
+    _msg =
+      "Seed system support is for a later version.";
+    _msg_info(
+      _msg);
+    _namespace_get =
+      true;
+  }
+  else {
+    _msg =
+      `Unknown type '${_namespace_type}' for ` +
+      "namespace variable.";
+    _msg_error(
+      _msg,
+      0);
+  }
+  if ( _namespace_get ) {
+    const
+      _address_get_args = [
+        _wallet_seed,
+        "",                  // network
+        "",                  // api key
+        "",                  // chain id
+        "",                  // chain name
+        ""                   // output file
+      ];
+    try {
+      _namespace =
+        await _address_get.apply(
+          null,
+          _address_get_args);
+    }
+    catch(
+      _error) {
+      _msg =
+        "Error getting address for " +
+        "own address.";
+      _msg_error(
+        _msg,
+        0);
+      throw _error;
+    }
+  }
+  return _namespace;
+}
+
 function
   _namespace_get(
     _uri) {
@@ -868,6 +947,301 @@ function
     throw _msg;
   }
   return _contract;
+}
+
+async function
+  _contract_type_get(
+    _contract_address,
+    _fs_version,
+    _target_networks,
+    _user_level,
+    _configuration_format,
+    _deployments_dir) {
+  let
+    _address,
+    _contract_addresses,
+    _evm_contract_deployment_address_args,
+    _msg,
+    _network,
+    _type;
+  const
+    _results =
+      [];
+  const
+    _contracts_types = [
+      "FileSystem",
+      "CrossChainFileSystem"
+    ];
+  _network =
+    _target_networks[
+      0];
+  const
+    _network_type =
+      typeof(
+        _network);
+  _msg =
+    "Looking for contract types " +
+    `having address '${_contract_address}'.`;
+  _msg_info(
+    _msg);
+  if ( _network_type === "undefined" ) {
+    for ( _type of _contracts_types ) {
+      _evm_contract_deployment_address_args = [
+        [],                  // target networks
+        [],                  // networks ids
+        "n",                 // all networks
+        "evmfs",
+        _type,
+        _fs_version,
+        _user_level,
+        _configuration_format,
+        _deployments_dir,
+        "object"
+      ];
+      try {
+        _contract_addresses =
+          await _evm_contract_deployment_address.apply(
+            null,
+            _evm_contract_deployment_address_args);
+      }
+      catch(
+        _error) {
+        _msg =
+          "Error locally retrieving " +
+          "contract address.";
+        _msg_error(
+          _msg);
+        _echo2(
+          _error);
+        throw _error;
+      }
+      for ( _network in _contract_addresses ) {
+        _address =
+          _contract_addresses[
+            _network];
+        if ( _address === _contract_address ) {
+          _results.push([
+            _type,
+            _network, 
+            _address
+          ]);
+        }
+      }
+    }
+  }
+  else {
+    for ( _type of _contracts_types ) {
+      _evm_contract_deployment_address_args = [
+        _target_networks,    // target networks
+        _target_networks,    // networks ids
+        "n",                 // all networks
+        "evmfs",
+        _type,
+        _fs_version,
+        _user_level,
+        _configuration_format,
+        _deployments_dir,
+        "object"
+      ];
+      try {
+        _contract_addresses =
+          await _evm_contract_deployment_address.apply(
+            null,
+            _evm_contract_deployment_address_args);
+      }
+      catch(
+        _error) {
+        _msg =
+          "Error locally retrieving " +
+          "contract address.";
+        _msg_error(
+          _msg);
+        _echo2(
+          _error);
+        throw _error;
+      }
+      for ( _network in _contract_addresses ) {
+        _address =
+          _contract_addresses[
+            _network];
+        if ( _address === _contract_address ) {
+          _results.push([
+            _type,
+            _network, 
+            _address
+          ]);
+        }
+      }
+    }
+  }
+  if ( 1 < _results.length ) {
+    _msg =
+      "More than a file system type corresponding " +
+      "found for the given contract:";
+    _msg_info(
+      _msg);
+    const
+      _global =
+        _global_get();
+    const
+      _quiet =
+        _global[
+          "quiet"];
+    if ( _quiet === "n" ) {
+      _echo(
+        _results);
+    }
+  }
+  return _results;
+}
+
+async function
+  _contract_setup(
+    _contract_address,
+    _target_networks,
+    _fs_version,
+    _user_level,
+    _configuration_format,
+    _deployments_dir) {
+  let
+    _address,
+    _contract_address_get,
+    _contract_type,
+    _contracts_candidates,
+    _msg,
+    _network;
+  _contract_address_get =
+    false;
+  const
+    _contract_address_type =
+      typeof(
+        _contract_address);
+  if ( _contract_address_type === "string" ) {
+    if ( _contract_address.length < 1 ) {
+      _msg =
+        "No EVMFS contract address specified, " +
+        "inferring it automatically.";
+      _msg_info(
+        _msg);
+      _contract_address_get =
+        true;
+    }
+  }
+  else {
+    _msg =
+      `Unknown type '${_contract_address_type}' for ` +
+      "variable contract address.";
+    _msg_warning(
+      _msg);
+  }
+  if ( _contract_address_get ) {
+    const
+      _target_app =
+        "evmfs";
+    const
+      _evm_contract_deployment_address_args = [
+        _target_networks,
+        _target_networks,
+        "n",                 // all networks
+        _target_app,
+        "FileSystem",
+        _fs_version,
+        _user_level,
+        _configuration_format,
+        _deployments_dir
+      ];
+    try {
+      const
+        _global =
+          _global_get();
+      const
+        _quiet =
+          _global[
+            "quiet"];
+      _msg =
+        "Running '_evm_contract_deployment_address' " +
+        "with arguments:";
+      if ( _quiet === "n" ) {
+        _echo(
+          _evm_contract_deployment_address_args);
+      }
+      _contract_address =
+        await _evm_contract_deployment_address.apply(
+          null,
+          _evm_contract_deployment_address_args);
+    }
+    catch(
+      _error) {
+      _msg =
+        "Error locally retrieving " +
+        "contract address.";
+      _msg_error(
+        _msg);
+      _echo2(
+        _error);
+      throw _error;
+    }
+  }
+  else {
+    const
+      _contract_type_get_args = [
+        _contract_address,
+        _fs_version,
+        _target_networks,
+        _user_level,
+        _configuration_format,
+        _deployments_dir
+      ];
+    try {
+      _contracts_candidates =
+        await _contract_type_get.apply(
+          null,
+          _contract_type_get_args);
+    }
+    catch(
+      _error) {
+      _msg =
+        "Error running '_contract_type_get' " +
+        "with arguments:";
+      _msg_error(
+        _msg,
+        0);
+      _echo2(
+        _contract_type_get_args);
+      _echo2(
+        _error);
+      throw _error;
+    }
+  }
+  if ( 1 === _contracts_candidates.length ) {
+    [ _contract_type ] =
+      _contracts_candidates[
+        0];
+  }
+  else if ( 1 < _contracts_candidates.length ) {
+    _msg =
+      "Found more than a contract type, " +
+      "assuming the cross-chain one is the " +
+      "correct one because exist check can be " +
+      "postponed to a future release.";
+    _msg_info(
+      _msg);
+    _echo(
+      _contracts_candidates);
+    _msg_warning(
+      _msg);
+    for ( [ _contract_type,
+            _network,
+            _address ] of _contracts_candidates ) {
+      if ( _address === _contract_address ) {
+        break;
+      }
+    }
+  }
+  return [
+    _contract_address,
+    _contract_type
+  ];
 }
 
 function
@@ -1280,6 +1654,8 @@ export {
   _chunk_file_path_check,
   _chunk_length_check,
   _contract_get,
+  _contract_setup,
+  _contract_type_get,
   _encoding_type_check,
   _global_variables_common,
   _global_variables_evmfs_get,
@@ -1313,6 +1689,10 @@ export {
 //     _chunk_file_path_check,
 //   _contract_get:
 //     _contract_get,
+//   _contract_setup:
+//     _contract_setup,
+//   _contract_type_get:
+//     _contract_type_get,
 //   _encoding_type_check:
 //     _encoding_type_check,
 //   _hash_get:
@@ -1331,6 +1711,8 @@ export {
 //     _input_data_check,
 //   _method_object_check:
 //     _method_object_check,
+//   _namespace_check:
+//     _namespace_check,
 //   _namespace_get:
 //     _namespace_get,
 //   _msg_info_chunk_get:

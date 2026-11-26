@@ -174,6 +174,9 @@ const
   _chunk_length_check =
     _common_module._chunk_length_check;
 const
+  _contract_get =
+    _common_module._contract_get;
+const
   _contract_setup =
     _common_module._contract_setup;
 const
@@ -183,8 +186,20 @@ const
   _file_hash =
     _common_module._file_hash;
 const
+  _hash_get =
+    _common_module._hash_get;
+const
   _index_end_check =
     _common_module._index_end_check;
+const
+  _namespace_get =
+    _common_module._namespace_get;
+const
+  _namespace_check =
+    _common_module._namespace_check;
+const
+  _network_id_get =
+    _common_module._network_id_get;
 const
   _check_module =
     await import(
@@ -396,149 +411,6 @@ async function
 }
 
 function
-  _address_section_get(
-    _uri,
-    _position) {
-  let
-    _msg,
-    _uri_array_reverse;
-  const
-    _uri_type =
-      typeof(
-        _uri);
-  if ( _uri_type != "string" ) {
-    const
-      _msg =
-        `Unknown type '${_uri_type}' ` +
-        `for uri '${_uri}'.`;
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
-  }
-  try {
-    _uri_array_reverse =
-      _uri.split("/").reverse();
-  }
-  catch(
-    _error) {
-    _msg =
-      "Error splitting URI " +
-      `'${_uri}'.`;
-    _msg_error(
-      _msg,
-      0);
-    _echo2(
-      _error);
-    throw _error;
-  }
-  return _uri_array_reverse[
-           _position];
-}
-
-function
-  _hash_get(
-    _uri) {
-  let
-    _hash;
-  try {
-    _hash =
-      _address_section_get(
-        _uri,
-        0);
-  }
-  catch(
-    _error) {
-    const
-      _msg =
-        "Error extracting hash " +
-        `from URI '${_uri}'.`;
-    _msg_error(
-      _msg,
-      0);
-    _echo2(
-      _msg);
-    throw _error;
-  }
-  return _hash;
-}
-
-function
-  _namespace_get(
-    _uri) {
-  let
-    _namespace;
-  try {
-    _namespace =
-      _address_section_get(
-        _uri,
-        1);
-  }
-  catch(
-    _error) {
-    const
-      _msg =
-        "Error extracting namespace " +
-        `from URI '${_uri}'.`;
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
-  }
-  return _namespace;
-}
-
-function
-  _contract_get(
-    _uri) {
-  let
-    _contract;
-  try {
-    _contract =
-      _address_section_get(
-        _uri,
-        2);
-  }
-  catch(
-    _error) {
-    const
-    _msg =
-      "Error extracting contract address " +
-      `from URI '${_uri}'.`;
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
-  }
-  return _contract;
-}
-
-function
-  _network_id_get(
-    _uri) {
-  let
-    _network_id;
-  try {
-    _network_id =
-      _address_section_get(
-        _uri,
-        3);
-  }
-  catch(
-    _error) {
-    const
-      _msg =
-        "Error extracting network id " +
-        `from URI '${_uri}'.`;
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
-  }
-  return _network_id;
-}
-
-function
   _hash_type_check(
     _hash_type) {
   let
@@ -675,85 +547,6 @@ async function
 }
 
 async function
-  _namespace_setup(
-    _namespace,
-    _wallet_seed) {
-  let
-    _msg,
-    _namespace_get;
-  _namespace_get =
-    false;
-  const
-    _namespace_type =
-      typeof(
-        _namespace);
-  if ( _namespace_type === "undefined"  ) {
-    _msg =
-      "Namespace is undefined, setting " +
-      "own.";
-    _msg_info(
-      _msg);
-    _namespace_get =
-      true;
-  }
-  if ( _namespace_type === "string"  ) {
-    if ( _namespace.length < 1 ) {
-      _msg =
-        "Namespace is an empty string, " +
-        "setting own.";
-      _msg_info(
-        _msg);
-      _namespace_get =
-        true;
-    }
-  }
-  else if ( _namespace_type === "object"  ) {
-    _msg =
-      "Seed system support is for a later version.";
-    _msg_info(
-      _msg);
-    _namespace_get =
-      true;
-  }
-  else {
-    _msg =
-      `Unknown type '${_namespace_type}' for ` +
-      "namespace variable.";
-    _msg_error(
-      _msg,
-      0);
-  }
-  if ( _namespace_get ) {
-    const
-      _address_get_args = [
-        _wallet_seed,
-        "",                  // network
-        "",                  // api key
-        "",                  // chain id
-        "",                  // chain name
-        ""                   // output file
-      ];
-    try {
-      _namespace =
-        await _address_get.apply(
-          null,
-          _address_get_args);
-    }
-    catch(
-      _error) {
-      _msg =
-        "Error getting address for " +
-        "own address.";
-      _msg_error(
-        _msg,
-        0);
-      throw _error;
-    }
-  }
-  return _namespace;
-}
-
-async function
   _evmfs_get(
     _fs_address,
     _ll_address,
@@ -871,7 +664,7 @@ async function
     }
     try {
       _uri_namespace =
-        await _namespace_setup(
+        await _namespace_check(
           _uri_namespace,
           _wallet_seed);
     }
@@ -2116,7 +1909,7 @@ export {
   _lengthlock_module,
   _lock_module,
   _namespace_get,
-  _namespace_setup,
+  _namespace_check,
   _output_files_auto_detect,
   _network_id_get,
   _resource_get,
@@ -2142,6 +1935,8 @@ export {
 //     _contracts_auto_detect,
 //   _deployments_dir_auto_detect:
 //     _deployments_dir_auto_detect,
+//   _hash_check:
+//     _hash_check,
 //   _input_uris_auto_detect:
 //     _input_uris_auto_detect,
 //   _evmfs_get:
@@ -2152,6 +1947,8 @@ export {
 //     _lock_module,
 //   _get_module:
 //     _get_module,
+//   _namespace_check:
+//     _namespace_check,
 //   _resource_get:
 //     _resource_get,
 //   _resource_length_get:
