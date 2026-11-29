@@ -455,16 +455,9 @@ function
     _hash_type =
       _default;
   }
-  if ( _hash_type === "sha256sum" ) {
-    // TODO
-    true;
-  }
-  else if ( _hash_type === "sha512sum" ) {
-    // TODO
-    true;
-  }
-  else if ( _hash_type === "b2sum" ) {
-    // TODO
+  if ( _hash_type === "sha256sum" ||
+       _hash_type === "sha512sum" ||
+       _hash_type === "b2sum" ) {
     true;
   }
   else {
