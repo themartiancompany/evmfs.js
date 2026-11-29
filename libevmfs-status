@@ -104,7 +104,8 @@ const
 async function
   _stats_file(
     _uri,
-    _cache_dir) {
+    _cache_dir,
+    _chunk_length) {
   let
     _chunk,
     _chunks,
@@ -184,6 +185,10 @@ async function
         _publish_dir,
         _encoding_type
       ]);
+  const
+    _encoding_lengths =
+      await _ls(
+        _encoding_lengths_dir);
   _msg =
     "SHA256 checksum:";
   _echo(
