@@ -85,8 +85,11 @@ const
   _chunk_get =
     _libevmfs_get_module._chunk_get;
 const
+  _chunks_get_async =
+    _libevmfs_get_module._chunks_get_async;
+const
   _chunks_get_sync =
-    _libevmfs_get_module._chunk_get_sync;
+    _libevmfs_get_module._chunks_get_sync;
 const
   _chunks_total_get =
     _libevmfs_get_module._chunks_total_get;
