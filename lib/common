@@ -70,6 +70,9 @@ const
   _file_exists =
     _libcrash._file_exists;
 const
+  _get =
+    _libcrash._get;
+const
   _global_get =
     _libcrash._global_get;
 const
