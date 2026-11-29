@@ -143,6 +143,13 @@ const
   _lock_only_check =
     _libevmfs_publish_module._lock_only_check;
 const
+  _libevmfs_status_module =
+    await import(
+      "./libevmfs-status");
+const
+  _evmfs_status =
+    _libevmfs_publish_module._evmfs_status;
+const
   _common_module =
     await import(
       "./lib/common");
@@ -326,11 +333,6 @@ function
     "call",
     "timeout",
     _call_timeout);
-}
-
-async function
-  _evmfs_status() {
-  true;
 }
 
 async function

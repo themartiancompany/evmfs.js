@@ -1,0 +1,186 @@
+#!/usr/bin/env node
+
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+/**    ------------------------------------------------------------------
+ *     Copyright ©
+ *       Pellegrino Prevete
+ *         2024, 2025, 2026
+ * 
+ *     All rights reserved
+ *     ------------------------------------------------------------------
+ * 
+ *     This program is free software: you can redistribute it and/or
+ *     modify it under the terms of the GNU General Public License as
+ *     published by the Free Software Foundation, either version 3 of
+ *     the License, or (at your option) any later version.
+ * 
+ *     This program is distributed in the hope that it will be useful,
+ *     but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *     GNU General Public License for more details.
+ * 
+ *     You should have received a copy of the GNU General Public License
+ *     along with this program.
+ *     If not, see <https://www.gnu.org/licenses/>.
+ */
+
+/* eslint-disable
+     no-unused-vars */
+
+/* EVMFS variables */
+
+/* global
+     fs_address:
+       writable */
+
+/* global
+     ll_address:
+       writable */
+
+const
+  _libcrash =
+    await import(
+      "libcrash-js");
+/* global
+     _echo2 */
+const
+  _echo2 =
+    _libcrash._echo2;
+/* global
+     _enumerate */
+const
+  _enumerate =
+    _libcrash._enumerate;
+/* global
+     _file_exists */
+const
+  _file_exists =
+    _libcrash._file_exists;
+/* global
+     _get */
+const
+  _get =
+    _libcrash._get;
+/* global
+     _msg_error */
+const
+  _msg_error =
+    _libcrash._msg_error;
+/* global
+     _msg_info */
+const
+  _msg_info =
+    _libcrash._msg_info;
+/* global
+     _msg_warning */
+const
+  _msg_warning =
+    _libcrash._msg_warning;
+/* global
+     _override_set */
+const
+  _override_set =
+    _libcrash._override_set;
+/* global
+     _set */
+const
+  _set =
+    _libcrash._set;
+// const
+//   _common_module =
+//     await import(
+//       "./lib/common");
+// const
+//   _work_dir_setup =
+//     _common_module._work_dir_setup;
+
+async function
+  _stats_file(
+    _uri) {
+  true;
+}
+
+async function
+  _stats_display() {
+  true;
+}
+
+async function
+  _evmfs_status(
+    _cache_dir,
+    _input_uris) {
+  let
+    _cursor,
+    _uri;
+  const
+    _uris_amount =
+      _input_uris.length;
+  if ( _uris_amount < 1 ) {
+    const
+      _stats_display_args = [
+      ];
+    try {
+      _stats_displayed =
+        await _stats_display();
+    }
+    catch(
+      _error) {
+      _msg =
+        "Error running '_stats_display'.";
+      _msg_error(
+        _msg,
+        0);
+    }
+  }
+  for ( [ _index,
+          _uri ] of _enumerate(
+                      _input_uris) ) {
+    _uri_is_file =
+      _file_exists(
+        _uri);
+    if ( _uri_is_file ) {
+      // _uri_type =
+      //   "file";
+      _stats_file_args = [
+        _uri
+      ];
+      try {
+        await _stats_file(
+          _uri);
+      }
+      catch(
+        _error) {
+        _msg =
+          "Error running '_stats_file' with " +
+          "arguments:";
+        _msg_error(
+          _msg,
+          0);
+        _echo2(
+          _stats_file_args);
+        _echo2(
+          _error);
+      }
+    }
+  }
+}
+
+// ES6 module export
+
+export {
+  _evmfs_status,
+  _stats_file,
+  _stats_display
+};
+
+// Common JS exports
+
+// module.exports = {
+//   _evmfs_status:
+//     _evmfs_status,
+//   _stats_display:
+//     _stats_display,
+//   _stats_file:
+//     _stats_file,
+// };
