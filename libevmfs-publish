@@ -185,6 +185,9 @@ const
   _namespace_check =
     _common_module._namespace_check;
 const
+  _work_dir_setup =
+    _common_module._work_dir_setup;
+const
   _check_module =
     await import(
       "./lib/check");
@@ -251,118 +254,6 @@ const
 const
   _bin2txt =
     _encoding_tools_module._bin2txt;
-
-async function
-  _work_dir_setup(
-    _cache_dir,
-    _sum,
-    _encoding_type,
-    _chunk_length) {
-  let
-    _msg;
-  const
-    _publish_dir =
-      _path_join([
-        _cache_dir,
-        _sum,
-        "publish"]);
-  const
-    _encoding_type_check_args = [
-      _encoding_type,
-      _cache_dir,
-      _sum
-    ];
-  try {
-    _encoding_type =
-      await _encoding_type_check.apply(
-        null,
-        _encoding_type_check_args);
-  }
-  catch(
-    _error) {
-    _msg =
-      "Error running '_encoding_type_check' " +
-      "with arguments:";
-    _msg_error(
-      _msg,
-      0);
-    _echo2(
-      _encoding_type_check_args);
-    _echo2(
-      _error);
-    throw _error;
-  }
-  const
-    _cache_dir_check_args = [
-      _cache_dir,
-    ];
-  try {
-    _cache_dir =
-      await _cache_dir_check.apply(
-        null,
-        _cache_dir_check_args);
-  }
-  catch(
-    _error) {
-    _msg =
-      "Error running '_cache_dir_check' " +
-      "with arguments:";
-    _msg_error(
-      _msg,
-      0);
-    _echo2(
-      _cache_dir_check_args);
-    _echo2(
-      _error);
-    throw _error;
-  }
-  const
-    _encoding_lengths_dir =
-      _path_join([
-        _publish_dir,
-        _encoding_type
-      ]);
-  const
-    _chunk_length_check_args = [
-      _chunk_length,
-      _encoding_lengths_dir
-    ];
-  try {
-    _chunk_length =
-      await _chunk_length_check.apply(
-        null,
-        _chunk_length_check_args);
-  }
-  catch(
-    _error) {
-    _msg =
-      "Error running '_chunk_length_check' " +
-      "arguments:";
-    _msg_error(
-      _msg,
-      0);
-    _echo2(
-      _chunk_length_check_args);
-    throw _error;
-  }
-  // const
-  //   _encodings =
-  //     await _ls(
-  //       _publish_dir);
-  _chunk_length =
-    String(
-      _chunk_length);
-  const
-    _tmp_dir =
-      _path_join([
-        _cache_dir,
-        _sum,
-        "publish",
-        _encoding_type,
-        _chunk_length
-      ]);
-  return _tmp_dir;
-}
 
 async function
   _chunk_lengths_auto_detect() {
