@@ -82,6 +82,9 @@ const
   _msg_info =
     _libcrash._msg_info;
 const
+  _msg_warning =
+    _libcrash._msg_warning;
+const
   _path_join =
     _libcrash._path_join;
 const
@@ -91,12 +94,26 @@ const
   _set =
     _libcrash._set;
 const
+  _libevm_module =
+    await _require(
+      "libevm");
+const
+  _contract_setup_auto_detect =
+    _libevm_module._contract_setup_auto_detect;
+const
   _evm_wallet_module =
     await _require(
       "evm-wallet");
 const
   _address_get =
     _evm_wallet_module._address_get;
+const
+  _evm_contracts_tools_module =
+    await _require(
+      "evm-contracts-tools");
+const
+  _evm_contract_deployment_address =
+    _evm_contracts_tools_module._evm_contract_deployment_address;
 // const
 //   _sha256sum_memory_module =
 //     await _require(
@@ -1377,6 +1394,134 @@ async function
     _contract_address,
     _contract_type
   ];
+}
+
+async function
+  _contracts_auto_detect() {
+  let
+    _contract_setup_auto_detect_args,
+    _msg;
+  const
+    _contract_version =
+      _get(
+        "contract",
+        "version");
+  const
+    _target_networks =
+      _get(
+        "target",
+        "networks");
+  const
+    _configuration_format =
+      _get(
+        "configuration",
+        "format");
+  const
+    _target_network =
+      _target_networks[
+        0];
+  const
+    _user_level =
+      _get(
+        "user",
+        "level");
+  const
+    _deployments_dir =
+      _get(
+        "deployments",
+        "dir");
+  const
+    _contracts_package =
+      "evmfs-contracts";
+  _contract_setup_auto_detect_args = [
+    "evmfs",                  // application name
+    "FileSystem",             // contract name
+    "fs",                     // contract short name
+    _contract_version,
+    _target_network,
+    _user_level,
+    _deployments_dir,
+    _contracts_package,
+    _configuration_format
+  ];
+  try {
+    await _contract_setup_auto_detect.apply(
+      null,
+      _contract_setup_auto_detect_args);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_contract_setup_auto_detect' " +
+      "with arguments:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
+  _contract_setup_auto_detect_args = [
+    "evmfs",                  // application name
+    "CrossChainFileSystem",   // contract name
+    "ccfs",                   // contract short name
+    _contract_version,
+    _target_network,
+    _user_level,
+    _deployments_dir,
+    _contracts_package,
+    _configuration_format
+  ];
+  try {
+    await _contract_setup_auto_detect.apply(
+      null,
+      _contract_setup_auto_detect_args);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_contract_setup_auto_detect' " +
+      "with arguments:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
+  _contract_setup_auto_detect_args = [
+    "evmfs",                  // application name
+    "LengthLock",             // contract name
+    "ll",                     // contract short name
+    _contract_version,
+    _target_network,
+    _user_level,
+    _deployments_dir,
+    _contracts_package,
+    _configuration_format
+  ];
+  try {
+    await _contract_setup_auto_detect.apply(
+      null,
+      _contract_setup_auto_detect_args);
+    _msg =
+      "Got LengthLock address " +
+      `'${ll_address}'.`;
+    _msg_info(
+      _msg);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_contract_setup_auto_detect' " +
+      "with arguments:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
 }
 
 function

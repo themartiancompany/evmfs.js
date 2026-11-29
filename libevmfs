@@ -43,70 +43,15 @@ const
     await import(
       "libcrash-js");
 /* global
-     _cp */
-const
-  _cp =
-    _libcrash._cp;
-/* global
-     _dir_exists */
-const
-  _dir_exists =
-    _libcrash._dir_exists;
-/* global
-     _du */
-const
-  _du =
-    _libcrash._du;
-/* global
-     _echo */
-const
-  _echo =
-    _libcrash._echo;
-/* global
      _echo2 */
 const
   _echo2 =
     _libcrash._echo2;
 /* global
-     _exit */
-const
-  _exit =
-    _libcrash._exit;
-/* global
-     _file_exists */
-const
-  _file_exists =
-    _libcrash._file_exists;
-/* global
-     _file_read */
-const
-  _file_read =
-    _libcrash._file_read;
-/* global
-     _file_write */
-const
-  _file_write =
-    _libcrash._file_write;
-/* global
      _get */
 const
   _get =
     _libcrash._get;
-/* global
-     _global_get */
-const
-  _global_get =
-    _libcrash._global_get;
-/* global
-     _ls */
-const
-  _ls =
-    _libcrash._ls;
-/* global
-     _mkdir */
-const
-  _mkdir =
-    _libcrash._mkdir;
 /* global
      _msg_error */
 const
@@ -123,40 +68,10 @@ const
   _msg_warning =
     _libcrash._msg_warning;
 /* global
-     _mv */
-const
-  _mv =
-    _libcrash._mv;
-/* global
      _override_set */
 const
   _override_set =
     _libcrash._override_set;
-/* global
-     _path_join */
-const
-  _path_join =
-    _libcrash._path_join;
-/* global
-     _realpath */
-const
-  _realpath =
-    _libcrash._realpath;
-/* global
-     _require */
-const
-  _require =
-    _libcrash._require;
-/* global
-     _rm */
-const
-  _rm =
-    _libcrash._rm;
-/* global
-     _seq */
-const
-  _seq =
-    _libcrash._seq;
 /* global
      _set */
 const
@@ -247,6 +162,9 @@ const
   _contract_type_get =
     _common_module._contract_type_get;
 const
+  _contracts_auto_detect =
+    _common_module._contracts_auto_detect;
+const
   _encoding_type_check =
     _common_module._encoding_type_check;
 const
@@ -315,60 +233,6 @@ const
 const
   _chunks_verify =
     _verify_module._chunks_verify;
-const
-  _libevm_module =
-    await _require(
-      "libevm");
-const
-  _contract_setup_auto_detect =
-    _libevm_module._contract_setup_auto_detect;
-const
-  _deployments_dir_check =
-    _libevm_module._deployments_dir_check;
-const
-  _libevm_app_contract_setup =
-    _libevm_module._libevm_app_contract_setup;
-const
-  _evm_contracts_tools_module =
-    await _require(
-      "evm-contracts-tools");
-const
-  _contract_call_static =
-    _evm_contracts_tools_module._contract_call_static;
-const
-  _evm_contract_deployment_address =
-    _evm_contracts_tools_module._evm_contract_deployment_address;
-const
-  _evm_wallet_module =
-    await _require(
-      "evm-wallet");
-const
-  _address_get =
-    _evm_wallet_module._address_get;
-// const
-//   _sha256sum_memory_module =
-//     await _require(
-//       "js-sha256");
-// const
-//   _sha256sum_memory =
-//     _sha256sum_memory_module.sha256.sha256;
-const
-  _senzacoreutils =
-    await _require(
-      "senzacoreutils");
-const
-  _sha256sum =
-    _senzacoreutils._sha256sum;
-const
-  _encoding_tools_module =
-    await _require(
-      "encoding-tools");
-const
-  _bin2txt =
-    _encoding_tools_module._bin2txt;
-const
-  _txt2bin =
-    _encoding_tools_module._txt2bin;
 
 function
   _call_auth_auto_detect() {
@@ -459,134 +323,6 @@ function
     "call",
     "timeout",
     _call_timeout);
-}
-
-async function
-  _contracts_auto_detect() {
-  let
-    _contract_setup_auto_detect_args,
-    _msg;
-  const
-    _contract_version =
-      _get(
-        "contract",
-        "version");
-  const
-    _target_networks =
-      _get(
-        "target",
-        "networks");
-  const
-    _configuration_format =
-      _get(
-        "configuration",
-        "format");
-  const
-    _target_network =
-      _target_networks[
-        0];
-  const
-    _user_level =
-      _get(
-        "user",
-        "level");
-  const
-    _deployments_dir =
-      _get(
-        "deployments",
-        "dir");
-  const
-    _contracts_package =
-      "evmfs-contracts";
-  _contract_setup_auto_detect_args = [
-    "evmfs",                  // application name
-    "FileSystem",             // contract name
-    "fs",                     // contract short name
-    _contract_version,
-    _target_network,
-    _user_level,
-    _deployments_dir,
-    _contracts_package,
-    _configuration_format
-  ];
-  try {
-    await _contract_setup_auto_detect.apply(
-      null,
-      _contract_setup_auto_detect_args);
-  }
-  catch(
-    _error) {
-    _msg =
-      "Error running '_contract_setup_auto_detect' " +
-      "with arguments:";
-    _msg_error(
-      _msg,
-      0);
-    _echo2(
-      _error);
-    throw _error;
-  }
-  _contract_setup_auto_detect_args = [
-    "evmfs",                  // application name
-    "CrossChainFileSystem",   // contract name
-    "ccfs",                   // contract short name
-    _contract_version,
-    _target_network,
-    _user_level,
-    _deployments_dir,
-    _contracts_package,
-    _configuration_format
-  ];
-  try {
-    await _contract_setup_auto_detect.apply(
-      null,
-      _contract_setup_auto_detect_args);
-  }
-  catch(
-    _error) {
-    _msg =
-      "Error running '_contract_setup_auto_detect' " +
-      "with arguments:";
-    _msg_error(
-      _msg,
-      0);
-    _echo2(
-      _error);
-    throw _error;
-  }
-  _contract_setup_auto_detect_args = [
-    "evmfs",                  // application name
-    "LengthLock",             // contract name
-    "ll",                     // contract short name
-    _contract_version,
-    _target_network,
-    _user_level,
-    _deployments_dir,
-    _contracts_package,
-    _configuration_format
-  ];
-  try {
-    await _contract_setup_auto_detect.apply(
-      null,
-      _contract_setup_auto_detect_args);
-    _msg =
-      "Got LengthLock address " +
-      `'${ll_address}'.`;
-    _msg_info(
-      _msg);
-  }
-  catch(
-    _error) {
-    _msg =
-      "Error running '_contract_setup_auto_detect' " +
-      "with arguments:";
-    _msg_error(
-      _msg,
-      0);
-    _echo2(
-      _error);
-    throw _error;
-  }
 }
 
 async function

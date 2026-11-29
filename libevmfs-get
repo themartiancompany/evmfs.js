@@ -235,12 +235,6 @@ const
     await _require(
       "libevm");
 const
-  _contract_setup_auto_detect =
-    _libevm_module._contract_setup_auto_detect;
-const
-  _deployments_dir_check =
-    _libevm_module._deployments_dir_check;
-const
   _libevm_app_contract_setup =
     _libevm_module._libevm_app_contract_setup;
 const
@@ -250,23 +244,13 @@ const
 const
   _contract_call_static =
     _evm_contracts_tools_module._contract_call_static;
-const
-  _evm_contract_deployment_address =
-    _evm_contracts_tools_module._evm_contract_deployment_address;
-const
-  _evm_wallet_module =
-    await _require(
-      "evm-wallet");
-const
-  _address_get =
-    _evm_wallet_module._address_get;
-const
-  _sha256sum_memory_module =
-    await _require(
-      "js-sha256");
-const
-  _sha256sum_memory =
-    _sha256sum_memory_module.sha256.sha256;
+// const
+//   _sha256sum_memory_module =
+//     await _require(
+//       "js-sha256");
+// const
+//   _sha256sum_memory =
+//     _sha256sum_memory_module.sha256.sha256;
 const
   _senzacoreutils =
     await _require(
@@ -281,134 +265,6 @@ const
 const
   _txt2bin =
     _encoding_tools_module._txt2bin;
-
-async function
-  _contracts_auto_detect() {
-  let
-    _contract_setup_auto_detect_args,
-    _msg;
-  const
-    _contract_version =
-      _get(
-        "contract",
-        "version");
-  const
-    _target_networks =
-      _get(
-        "target",
-        "networks");
-  const
-    _configuration_format =
-      _get(
-        "configuration",
-        "format");
-  const
-    _target_network =
-      _target_networks[
-        0];
-  const
-    _user_level =
-      _get(
-        "user",
-        "level");
-  const
-    _deployments_dir =
-      _get(
-        "deployments",
-        "dir");
-  const
-    _contracts_package =
-      "evmfs-contracts";
-  _contract_setup_auto_detect_args = [
-    "evmfs",                  // application name
-    "FileSystem",             // contract name
-    "fs",                     // contract short name
-    _contract_version,
-    _target_network,
-    _user_level,
-    _deployments_dir,
-    _contracts_package,
-    _configuration_format
-  ];
-  try {
-    await _contract_setup_auto_detect.apply(
-      null,
-      _contract_setup_auto_detect_args);
-  }
-  catch(
-    _error) {
-    _msg =
-      "Error running '_contract_setup_auto_detect' " +
-      "with arguments:";
-    _msg_error(
-      _msg,
-      0);
-    _echo2(
-      _error);
-    throw _error;
-  }
-  _contract_setup_auto_detect_args = [
-    "evmfs",                  // application name
-    "CrossChainFileSystem",   // contract name
-    "ccfs",                   // contract short name
-    _contract_version,
-    _target_network,
-    _user_level,
-    _deployments_dir,
-    _contracts_package,
-    _configuration_format
-  ];
-  try {
-    await _contract_setup_auto_detect.apply(
-      null,
-      _contract_setup_auto_detect_args);
-  }
-  catch(
-    _error) {
-    _msg =
-      "Error running '_contract_setup_auto_detect' " +
-      "with arguments:";
-    _msg_error(
-      _msg,
-      0);
-    _echo2(
-      _error);
-    throw _error;
-  }
-  _contract_setup_auto_detect_args = [
-    "evmfs",                  // application name
-    "LengthLock",             // contract name
-    "ll",                     // contract short name
-    _contract_version,
-    _target_network,
-    _user_level,
-    _deployments_dir,
-    _contracts_package,
-    _configuration_format
-  ];
-  try {
-    await _contract_setup_auto_detect.apply(
-      null,
-      _contract_setup_auto_detect_args);
-    _msg =
-      "Got LengthLock address " +
-      `'${ll_address}'.`;
-    _msg_info(
-      _msg);
-  }
-  catch(
-    _error) {
-    _msg =
-      "Error running '_contract_setup_auto_detect' " +
-      "with arguments:";
-    _msg_error(
-      _msg,
-      0);
-    _echo2(
-      _error);
-    throw _error;
-  }
-}
 
 async function
   _evmfs_status() {
@@ -1561,7 +1417,6 @@ export {
   _common_module,
   _contract_get,
   _contract_setup,
-  _contracts_auto_detect,
   _chunk_get,
   _chunks_get_async,
   _chunks_get_sync,
@@ -1596,8 +1451,6 @@ export {
 //     _chunks_get_sync,
 //   _common_module:
 //     _common_module,
-//   _contracts_auto_detect:
-//     _contracts_auto_detect,
 //   _deployments_dir_auto_detect:
 //     _deployments_dir_auto_detect,
 //   _hash_check:

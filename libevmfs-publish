@@ -229,24 +229,8 @@ const
     await _require(
       "libevm");
 const
-  _contract_setup_auto_detect =
-    _libevm_module._contract_setup_auto_detect;
-const
-  _deployments_dir_check =
-    _libevm_module._deployments_dir_check;
-const
   _libevm_app_contract_setup =
     _libevm_module._libevm_app_contract_setup;
-const
-  _evm_contracts_tools_module =
-    await _require(
-      "evm-contracts-tools");
-const
-  _contract_call_static =
-    _evm_contracts_tools_module._contract_call_static;
-const
-  _evm_contract_deployment_address =
-    _evm_contracts_tools_module._evm_contract_deployment_address;
 const
   _encoding_tools_module =
     await _require(
