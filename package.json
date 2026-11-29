@@ -23,6 +23,7 @@
     "libevmfs",
     "libevmfs-get",
     "libevmfs-publish",
+    "libevmfs-status",
     "libevmfs.webpack.config.cjs",
     "package.json",
     "webpack.config.cjs"
