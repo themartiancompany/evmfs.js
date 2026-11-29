@@ -101,11 +101,108 @@ const
 //   _work_dir_setup =
 //     _common_module._work_dir_setup;
 
+function
+  _wallet_seeds_check(
+    _wallet_seeds) {
+  let
+    _msg,
+    _wallet_seeds_get;
+  _wallet_seeds_get =
+    false;
+  const
+    _wallet_seeds_type =
+      typeof(
+        _wallet_seeds);
+  if ( _wallet_seeds_type === "undefined" ) {
+    _msg =
+      "Wallet seeds list is undefined, " +
+      "auto-detecting.";
+    _msg_info(
+      _msg);
+    _wallet_seeds_get =
+      true;
+  }
+  else if ( _wallet_seeds_type === "array" ) {
+    if ( _wallet_seeds.length < 1 ) {
+      _msg =
+        "Wallet seeds list is an empty array, " +
+        "auto-detecting.";
+      _msg_info(
+        _msg);
+      _wallet_seeds_get =
+        true;
+    }
+  }
+  else if ( _wallet_seeds_type === "object" ) {
+    if ( _wallet_seeds === null ) {
+      _msg =
+        "Wallet seeds list is null, auto-detecting.";
+      _msg_info(
+        _msg);
+    else {
+      const
+        _wallet_seeds_keys =
+          Object.keys(
+            _wallet_seeds);
+      if ( _wallet_seeds_keys.length < 1 ) {
+        _msg =
+          "Wallet seeds list is an empty object, " +
+          "auto-detecting.";
+        _msg_info(
+          _msg);
+        _wallet_seeds_get =
+          true;
+      }
+  }
+  else if ( _wallet_seeds_type === "string" ) {
+    if ( _wallet_seeds.length < 1 ) {
+      _msg =
+        "Wallet seeds list is an empty string, " +
+        "auto-detecting.";
+      _msg_info(
+        _msg);
+      _wallet_seeds_get =
+        true;
+    }
+    else {
+      _msg =
+        "Wallet seeds list is a string, setting the string " +
+        "as the only item for the wallet seeds list.";
+      _msg_info(
+        _msg);
+      _wallet_seeds = [
+        _wallet_seeds
+      ];
+    }
+  }
+  else {
+    _msg =
+      "Wallet seeds list has type " +
+      `'${_wallets_seeds}' but it should be ` +
+      "an array of file paths.";
+    _msg_error(
+      _msg,
+      0);
+    throw _msg;
+  }
+  if ( _wallet_seeds_get ) {
+    // TODO;
+    //   Implement detecting them
+    //   from local cache and retrieving
+    //   them from evm-wallet using LibEVM.
+    _wallet_seeds =
+      [];
+  }
+  return _wallet_seeds;
+}
+
 async function
   _stats_file(
     _uri,
     _cache_dir,
-    _chunk_length) {
+    _chunk_length,
+    _namespace,
+    _wallet_seeds) {
   let
     _chunk,
     _chunks,
@@ -116,9 +213,53 @@ async function
     _encoding_length,
     _hash,
     _lock_checkpoint_file,
+    _line,
     _msg,
     _publish_checkpoint_file,
     _verify_checkpoint_file;
+  const
+    _wallet_seeds_check_args = [
+      _wallet_seeds
+    ];
+  try {
+    _wallet_seeds_check.apply(
+      null,
+      _wallet_seeds_check_args);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_wallet_seeds_check' " +
+      "with arguments:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _wallet_seeds_check_args);
+  }
+  const
+    _namespace_check_args = [
+      _namespace,
+      _wallet_seed
+    ];
+  try {
+    _namespace_check.apply(
+      null,
+      _namespace_check_args);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_namespace_check' " +
+      "with arguments ''.";
+  }
+  const
+    _wallet_seed_type 
+  if ( _) {
+  _namespace_check(
+    _namespace,
+    _wallet_seed
+
   const
     _cache_dir_check_args = [
       _cache_dir,
@@ -189,26 +330,86 @@ async function
     _encoding_lengths =
       await _ls(
         _encoding_lengths_dir);
-  _msg =
-    "SHA256 checksum:";
-  _echo(
-    _msg);
-  _msg =
-    `  ${_hash}`;
-  _echo(
-    _msg);
-  // _encodings_dir = "${_cache_dir}/${_hash}/publish/base64"
-  // _encoding_lengths+=( $(
-  //   ls \
-  //     "${_encodings_dir}")
-  // )
-  // _msg=(
-  //   "Available encoded chunks lengths:"
-  //   "  ${_encoding_lengths[*]}"
-  // )
-  // printf \
-  //   "%s\n" \
-  //   "${_msg[@]}"
+  const
+    _text = [
+      "SHA256 checksum:",
+    `  ${_hash}`,
+    "Available encoded chunks lengths:",
+    `  ${_encodings_lengths}`
+    ];
+  for ( _line of _text ) {
+    _echo(
+      _line);
+  }
+  if ( ! _encoding_lengths.includes(
+           String(
+             _chunk_length)) ) {
+    _msg =
+      "Encoding with length " +
+      `'${_chunk_length}' not found ` +
+      "in existing fixed size " +
+      `'${_encoding_type}' encoding type ` +
+      "encodings.";
+    _msg_warning(
+      _msg);
+  }
+  for ( _encoding_length of _encoding_lengths ) {
+    _encoding_dir =
+      _path_join([
+        _encodings_dir,
+        _encoding_length
+      ]);
+    _publish_checkpoint_files =
+      _path_join([
+        _encoding_dir,
+        "checkpoint.publish"
+      ]);
+  }
+  // for _encoding_length in "${_encoding_lengths[@]}"; do
+  //   _encoding_dir="${_encodings_dir}/${_encoding_length}"
+  //   _publish_checkpoint_file="${_encoding_dir}/checkpoint.publish"
+  //   _lock_checkpoint_file="${_encoding_dir}/checkpoint.lock"
+  //   _chunks_prefix="${_encoding_dir}/${_hash}.base64"
+  //   for _chunk in "${_chunks_prefix}"*; do
+  //     _chunks+=(
+  //       "${_chunk}"
+  //     )
+  //   done
+  //   _chunks_amount="${#_chunks[@]}"
+  //   _msg=(
+  //     "Chunk length:"
+  //     "  ${_encoding_length}"
+  //     "Total chunks:"
+  //     "  ${_chunks_amount}"
+  //   )
+  //   if [[ -e "${_publish_checkpoint_file}" ]]; then
+  //     _chunks_published="$(
+  //       cat \
+  //         "${_publish_checkpoint_file}")"
+  //     _percentage_published="$((
+  //       ( "${_chunks_published}" * 100 ) /
+  //         "${_chunks_amount}" ))"
+  //     _msg+=(
+  //       "Chunks published:"
+  //       "  ${_chunks_published} (${_percentage_published}%)"
+  //     )
+  //   fi
+  //   if [[ -e "${_lock_checkpoint_file}" ]]; then
+  //     _chunks_locked="$(
+  //       cat \
+  //         "${_lock_checkpoint_file}")"
+  //     _percentage_locked="$((
+  //       ( "${_chunks_locked}" * 100 ) /
+  //         "${_chunks_amount}" ))"
+  //     _msg+=(
+  //       "Chunks locked:"
+  //       "  ${_chunks_locked} (${_percentage_locked}%)"
+  //     )
+  //   fi
+  //   printf \
+  //     "%s\n" \
+  //     "${_msg[@]}"
+  // done
 }
 
 async function
