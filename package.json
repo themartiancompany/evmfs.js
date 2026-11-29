@@ -29,6 +29,10 @@
     "webpack.config.cjs"
   ],
   "man": [
+    "./man/evmfs.1",
+    "./man/evmfs-get.1",
+    "./man/evmfs-publish.1",
+    "./man/evmfs-status.1",
     "./man/evmfs.js.ccget.1",
     "./man/evmfs.js.check.1",
     "./man/evmfs.js.get.1",
@@ -37,7 +41,6 @@
     "./man/evmfs.js.lock.1",
     "./man/evmfs.js.publish.1",
     "./man/evmfs.js.publish.bulk.1",
-    "./man/evmfs.js.status.1",
     "./man/evmfs.js.verify.1"
   ],
   "bin": {
