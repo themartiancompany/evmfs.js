@@ -37,6 +37,7 @@
     "./man/evmfs.js.lock.1",
     "./man/evmfs.js.publish.1",
     "./man/evmfs.js.publish.bulk.1",
+    "./man/evmfs.js.status.1",
     "./man/evmfs.js.verify.1"
   ],
   "bin": {
