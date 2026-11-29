@@ -139,6 +139,7 @@ function
         "Wallet seeds list is null, auto-detecting.";
       _msg_info(
         _msg);
+    }
     else {
       const
         _wallet_seeds_keys =
@@ -197,11 +198,104 @@ function
 }
 
 async function
+  _namespaces_check(
+    _namespaces,
+    _wallet_seeds) {
+  let
+    _namespaces_check_args,
+    _namespaces_get,
+    _seed;
+  _namespaces_get =
+    false;
+  const
+    _namespaces_type =
+      typeof(
+        _namespaces);
+  if ( _namespaces_type === "undefined" ) {
+    _msg =
+      "Namespaces array is undefined, " +
+      "auto-detecting from seeds.";
+    _msg_info(
+      _msg);
+    _namespaces_get =
+      true;
+  }
+  else if ( _namespaces_type === "array" ) {
+    if ( _namespaces.length < 1 ) {
+    _msg =
+      "Namespaces array is empty, " +
+      "auto-detecting from seeds.";
+    _msg_info(
+      _msg);
+    _namespaces_get =
+      true;
+  }
+  else if ( _namespaces.length === "string" ) {
+    if ( _namespaces.length < 1 ) {
+      _msg =
+        "Namespaces array is empty, " +
+        "auto-detecting from seeds.";
+      _msg_info(
+        _msg);
+      _namespaces_get =
+        true;
+    }
+  }
+  if ( _namespaces_get ) {
+    try {
+      _wallet_seeds_check.apply(
+        null,
+        _wallet_seeds_check_args);
+    }
+    catch(
+      _error) {
+      _msg =
+        "Error running '_wallet_seeds_check' " +
+        "with arguments:";
+      _msg_error(
+        _msg,
+        0);
+      _echo2(
+        _wallet_seeds_check_args);
+      _echo2(
+        _error);
+      throw _error;
+    }
+    for ( _wallet_seed of _wallet_seeds ) {
+      _namespaces_check_args = [
+        _namespaces,
+        _wallet_seed
+      ];
+      try {
+        _namespaces_check.apply(
+          null,
+          _namespaces_check_args);
+      }
+      catch(
+        _error) {
+        _msg =
+          "Error running '_namespaces_check' " +
+          "with arguments ''.";
+        _msg_error(
+          _msg,
+          0);
+        _echo2(
+          _namespaces_check_args);
+        _echo2(
+          _error);
+        throw _error;
+      }
+    }
+  }
+  return _namespaces;
+}
+
+async function
   _stats_file(
     _uri,
     _cache_dir,
     _chunk_length,
-    _namespace,
+    _namespaces,
     _wallet_seeds) {
   let
     _chunk,
@@ -217,49 +311,53 @@ async function
     _msg,
     _publish_checkpoint_file,
     _verify_checkpoint_file;
+  // const
+  //   _wallet_seeds_check_args = [
+  //     _wallet_seeds
+  //   ];
+  // try {
+  //   _wallet_seeds_check.apply(
+  //     null,
+  //     _wallet_seeds_check_args);
+  // }
+  // catch(
+  //   _error) {
+  //   _msg =
+  //     "Error running '_wallet_seeds_check' " +
+  //     "with arguments:";
+  //   _msg_error(
+  //     _msg,
+  //     0);
+  //   _echo2(
+  //     _wallet_seeds_check_args);
+  //   _echo2(
+  //     _error);
+  //   throw _error;
+  // }
   const
-    _wallet_seeds_check_args = [
+    _namespaces_check_args = [
+      _namespaces,
       _wallet_seeds
     ];
   try {
-    _wallet_seeds_check.apply(
+    _namespaces_check.apply(
       null,
-      _wallet_seeds_check_args);
+      _namespaces_check_args);
   }
   catch(
     _error) {
     _msg =
-      "Error running '_wallet_seeds_check' " +
-      "with arguments:";
+      "Error running '_namespaces_check' " +
+      "with arguments ''.";
     _msg_error(
       _msg,
       0);
     _echo2(
-      _wallet_seeds_check_args);
+      _namespaces_check_args);
+    _echo2(
+      _error);
+    throw _error;
   }
-  const
-    _namespace_check_args = [
-      _namespace,
-      _wallet_seed
-    ];
-  try {
-    _namespace_check.apply(
-      null,
-      _namespace_check_args);
-  }
-  catch(
-    _error) {
-    _msg =
-      "Error running '_namespace_check' " +
-      "with arguments ''.";
-  }
-  const
-    _wallet_seed_type 
-  if ( _) {
-  _namespace_check(
-    _namespace,
-    _wallet_seed
-
   const
     _cache_dir_check_args = [
       _cache_dir,
