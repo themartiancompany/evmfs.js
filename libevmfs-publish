@@ -43,11 +43,6 @@ const
     await import(
       "libcrash-js");
 /* global
-     _cp */
-const
-  _cp =
-    _libcrash._cp;
-/* global
      _dir_exists */
 const
   _dir_exists =
@@ -68,11 +63,6 @@ const
   _echo2 =
     _libcrash._echo2;
 /* global
-     _exit */
-const
-  _exit =
-    _libcrash._exit;
-/* global
      _file_exists */
 const
   _file_exists =
@@ -82,11 +72,6 @@ const
 const
   _file_read =
     _libcrash._file_read;
-/* global
-     _file_write */
-const
-  _file_write =
-    _libcrash._file_write;
 /* global
      _get */
 const
@@ -99,9 +84,9 @@ const
     _libcrash._global_get;
 /* global
      _ls */
-const
-  _ls =
-    _libcrash._ls;
+// const
+//   _ls =
+//     _libcrash._ls;
 /* global
      _mkdir */
 const
@@ -117,16 +102,6 @@ const
 const
   _msg_info =
     _libcrash._msg_info;
-/* global
-     _msg_warning */
-const
-  _msg_warning =
-    _libcrash._msg_warning;
-/* global
-     _mv */
-const
-  _mv =
-    _libcrash._mv;
 /* global
      _override_set */
 const

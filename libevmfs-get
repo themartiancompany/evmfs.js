@@ -48,16 +48,6 @@ const
   _cp =
     _libcrash._cp;
 /* global
-     _dir_exists */
-const
-  _dir_exists =
-    _libcrash._dir_exists;
-/* global
-     _du */
-const
-  _du =
-    _libcrash._du;
-/* global
      _echo */
 const
   _echo =
@@ -68,20 +58,10 @@ const
   _echo2 =
     _libcrash._echo2;
 /* global
-     _exit */
-const
-  _exit =
-    _libcrash._exit;
-/* global
      _file_exists */
 const
   _file_exists =
     _libcrash._file_exists;
-/* global
-     _file_read */
-const
-  _file_read =
-    _libcrash._file_read;
 /* global
      _file_write */
 const
@@ -97,11 +77,6 @@ const
 const
   _global_get =
     _libcrash._global_get;
-/* global
-     _ls */
-const
-  _ls =
-    _libcrash._ls;
 /* global
      _mkdir */
 const
@@ -128,20 +103,10 @@ const
   _mv =
     _libcrash._mv;
 /* global
-     _override_set */
-const
-  _override_set =
-    _libcrash._override_set;
-/* global
      _path_join */
 const
   _path_join =
     _libcrash._path_join;
-/* global
-     _realpath */
-const
-  _realpath =
-    _libcrash._realpath;
 /* global
      _require */
 const
@@ -162,7 +127,6 @@ const
 const
   _set =
     _libcrash._set;
-
 const
   _common_module =
     await import(
