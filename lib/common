@@ -1944,6 +1944,8 @@ export {
 //     _contract_type_get,
 //   _encoding_type_check:
 //     _encoding_type_check,
+//   _hash_check:
+//     _hash_check,
 //   _hash_get:
 //     _hash_get,
 //   _file_hash:
