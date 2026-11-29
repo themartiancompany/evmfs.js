@@ -2,7 +2,7 @@
   "name":
     "evmfs",
   "version":
-    "0.0.24",
+    "0.0.25",
   "description":
     "Multi-level distributed, network-independent, cross-network, uncensorable, undeletable, permissionless file system running on Ethereum Virtual Machine-compatible networks.",
   "funding":
@@ -141,7 +141,7 @@
     "evm-wallet":
       "npm:evm-wallet.js@^0.0.109",
     "libcrash-js":
-      "npm:crash-js@^1000000000000032.1000000000000001.1000000000000001",
+      "npm:crash-js@^1000000000000033.1000000000000001.1000000000000001",
     "libevm":
       "0.0.60",
     "minimatch":
