@@ -87,18 +87,123 @@ const
 const
   _set =
     _libcrash._set;
-// const
-//   _common_module =
-//     await import(
-//       "./lib/common");
+const
+  _common_module =
+    await import(
+      "./lib/common");
+const
+  _cache_dir_check =
+    _common_module._cache_dir_check;
+const
+  _file_hash =
+    _common_module._file_hash;
 // const
 //   _work_dir_setup =
 //     _common_module._work_dir_setup;
 
 async function
   _stats_file(
-    _uri) {
-  true;
+    _uri,
+    _cache_dir) {
+  let
+    _chunk,
+    _chunks,
+    _chunks_amount,
+    _chunks_published,
+    _chunks_locked,
+    _encoding_dir,
+    _encoding_length,
+    _hash,
+    _lock_checkpoint_file,
+    _msg,
+    _publish_checkpoint_file,
+    _verify_checkpoint_file;
+  const
+    _cache_dir_check_args = [
+      _cache_dir,
+    ];
+  try {
+    _cache_dir =
+      await _cache_dir_check.apply(
+        null,
+        _cache_dir_check_args);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_cache_dir_check' " +
+      "with arguments:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _cache_dir_check_args);
+    _echo2(
+      _error);
+    throw _error;
+  }
+  const
+    _hash =
+      _file_hash(
+        _uri);
+  const
+    _publish_dir =
+      _path_join([
+        _cache_dir,
+        _hash,
+        "publish"]);
+  const
+    _encoding_type_check_args = [
+      _encoding_type,
+      _cache_dir,
+      _sum
+    ];
+  try {
+    _encoding_type =
+      await _encoding_type_check.apply(
+        null,
+        _encoding_type_check_args);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_encoding_type_check' " +
+      "with arguments:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _encoding_type_check_args);
+    _echo2(
+      _error);
+    throw _error;
+  }
+  const
+    _encoding_lengths_dir =
+      _path_join([
+        _publish_dir,
+        _encoding_type
+      ]);
+  _msg =
+    "SHA256 checksum:";
+  _echo(
+    _msg);
+  _msg =
+    `  ${_hash}`;
+  _echo(
+    _msg);
+  // _encodings_dir = "${_cache_dir}/${_hash}/publish/base64"
+  // _encoding_lengths+=( $(
+  //   ls \
+  //     "${_encodings_dir}")
+  // )
+  // _msg=(
+  //   "Available encoded chunks lengths:"
+  //   "  ${_encoding_lengths[*]}"
+  // )
+  // printf \
+  //   "%s\n" \
+  //   "${_msg[@]}"
 }
 
 async function
@@ -113,6 +218,30 @@ async function
   let
     _cursor,
     _uri;
+  const
+    _cache_dir_check_args = [
+      _cache_dir,
+    ];
+  try {
+    _cache_dir =
+      await _cache_dir_check.apply(
+        null,
+        _cache_dir_check_args);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_cache_dir_check' " +
+      "with arguments:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _cache_dir_check_args);
+    _echo2(
+      _error);
+    throw _error;
+  }
   const
     _uris_amount =
       _input_uris.length;
@@ -143,7 +272,8 @@ async function
       // _uri_type =
       //   "file";
       _stats_file_args = [
-        _uri
+        _uri,
+        _cache_dir
       ];
       try {
         await _stats_file(

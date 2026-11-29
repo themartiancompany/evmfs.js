@@ -132,9 +132,6 @@ const
     await import(
       "./lib/common");
 const
-  _cache_dir_check =
-    _common_module._cache_dir_check;
-const
   _chunk_length_check =
     _common_module._chunk_length_check;
 const
