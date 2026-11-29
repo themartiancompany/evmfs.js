@@ -72,6 +72,7 @@ _NPM_FILES:=\
   lib$(_PROJECT_NPM) \
   lib$(_PROJECT_NPM)-get \
   lib$(_PROJECT_NPM)-publish \
+  lib$(_PROJECT_NPM)-status \
   lib$(_PROJECT_NPM).webpack.config.cjs \
   eslint.config.mjs \
   fs-worker.webpack.config.cjs \
