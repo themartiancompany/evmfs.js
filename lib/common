@@ -90,6 +90,13 @@ const
 const
   _set =
     _libcrash._set;
+const
+  _evm_wallet_module =
+    await _require(
+      "evm-wallet");
+const
+  _address_get =
+    _evm_wallet_module._address_get;
 // const
 //   _sha256sum_memory_module =
 //     await _require(

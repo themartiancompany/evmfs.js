@@ -441,22 +441,6 @@ function
       _hash_type_get =
         true;
     }
-    else {
-      if ( _hash_type === "sha256sum" ) {
-        true;
-      }
-      else if ( _hash_type === "sha512sum" ) {
-        true;
-      }
-      else {
-        _msg =
-          `Unknown hash type '${_hash_type}'.`;
-        _msg_error(
-          _msg,
-          0);
-        throw _msg;
-      }
-    }
   }
   else {
     _msg =
@@ -470,6 +454,26 @@ function
   if ( _hash_type_get ) {
     _hash_type =
       _default;
+  }
+  if ( _hash_type === "sha256sum" ) {
+    // TODO
+    true;
+  }
+  else if ( _hash_type === "sha512sum" ) {
+    // TODO
+    true;
+  }
+  else if ( _hash_type === "b2sum" ) {
+    // TODO
+    true;
+  }
+  else {
+    _msg =
+      `Unknown hash type '${_hash_type}'.`;
+    _msg_error(
+      _msg,
+      0);
+    throw _msg;
   }
   return _hash_type;
 }

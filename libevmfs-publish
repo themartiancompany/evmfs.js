@@ -245,129 +245,12 @@ const
   _evm_contract_deployment_address =
     _evm_contracts_tools_module._evm_contract_deployment_address;
 const
-  _evm_wallet_module =
-    await _require(
-      "evm-wallet");
-const
-  _address_get =
-    _evm_wallet_module._address_get;
-// const
-//   _sha256sum_memory_module =
-//     await _require(
-//       "js-sha256");
-// const
-//   _sha256sum_memory =
-//     _sha256sum_memory_module.sha256.sha256;
-const
-  _senzacoreutils =
-    await _require(
-      "senzacoreutils");
-const
-  _sha256sum =
-    _senzacoreutils._sha256sum;
-const
   _encoding_tools_module =
     await _require(
       "encoding-tools");
 const
   _bin2txt =
     _encoding_tools_module._bin2txt;
-const
-  _txt2bin =
-    _encoding_tools_module._txt2bin;
-
-function
-  _address_section_get(
-    _uri,
-    _position) {
-  let
-    _msg,
-    _uri_array_reverse;
-  const
-    _uri_type =
-      typeof(
-        _uri);
-  if ( _uri_type != "string" ) {
-    const
-      _msg =
-        `Unknown type '${_uri_type}' ` +
-        `for uri '${_uri}'.`;
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
-  }
-  try {
-    _uri_array_reverse =
-      _uri.split("/").reverse();
-  }
-  catch(
-    _error) {
-    _msg =
-      "Error splitting URI " +
-      `'${_uri}'.`;
-    _msg_error(
-      _msg,
-      0);
-    _echo2(
-      _error);
-    throw _error;
-  }
-  return _uri_array_reverse[
-           _position];
-}
-
-function
-  _hash_get(
-    _uri) {
-  let
-    _hash;
-  try {
-    _hash =
-      _address_section_get(
-        _uri,
-        0);
-  }
-  catch(
-    _error) {
-    const
-      _msg =
-        "Error extracting hash " +
-        `from URI '${_uri}'.`;
-    _msg_error(
-      _msg,
-      0);
-    _echo2(
-      _msg);
-    throw _error;
-  }
-  return _hash;
-}
-
-function
-  _network_id_get(
-    _uri) {
-  let
-    _network_id;
-  try {
-    _network_id =
-      _address_section_get(
-        _uri,
-        3);
-  }
-  catch(
-    _error) {
-    const
-      _msg =
-        "Error extracting network id " +
-        `from URI '${_uri}'.`;
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
-  }
-  return _network_id;
-}
 
 function
   _hash_type_check(
@@ -1762,13 +1645,11 @@ export {
   _encoding_skip_check,
   _evmfs_publish,
   _file_encode,
-  _hash_get,
   _index_module,
   _input_files_auto_detect,
   _lengthlock_module,
   _lock_module,
   _namespace_check,
-  _network_id_get,
   _publish_module,
   _publish_bulk_module,
   _verify_module,
