@@ -172,6 +172,7 @@ function
         _wallet_seeds_get =
           true;
       }
+    }
   }
   else if ( _wallet_seeds_type === "string" ) {
     if ( _wallet_seeds.length < 1 ) {
