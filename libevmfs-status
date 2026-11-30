@@ -78,10 +78,20 @@ const
   _msg_warning =
     _libcrash._msg_warning;
 /* global
+     _path_join */
+const
+  _path_join =
+    _libcrash._path_join;
+/* global
      _override_set */
 const
   _override_set =
     _libcrash._override_set;
+/* global
+     _require */
+const
+  _require =
+    _libcrash._require;
 /* global
      _set */
 const
@@ -100,6 +110,14 @@ const
 // const
 //   _work_dir_setup =
 //     _common_module._work_dir_setup;
+//
+const
+  _sha256sum_module =
+    await _require(
+      "js-sha256");
+const
+  _sha256sum =
+    _sha256sum_module.sha256.sha256;
 
 function
   _wallet_seeds_check(
@@ -301,16 +319,22 @@ async function
     _chunk,
     _chunks,
     _chunks_amount,
+    _chunks_checked,
     _chunks_published,
     _chunks_locked,
     _encoding_dir,
+    _encoding_dir_content,
     _encoding_length,
     _hash,
     _lock_checkpoint_file,
     _line,
     _msg,
+    _percentage_checked,
+    _percentage_locked,
+    _percentage_published,
     _publish_checkpoint_file,
-    _verify_checkpoint_file;
+    _verify_checkpoint_file,
+    _text;
   // const
   //   _wallet_seeds_check_args = [
   //     _wallet_seeds
@@ -334,6 +358,18 @@ async function
   //     _error);
   //   throw _error;
   // }
+  const
+    _chunks =
+      [];
+  const
+    _lock_checkpoint_files =
+      [];
+  const
+    _publish_checkpoint_files =
+      [];
+  const
+    _verify_checkpoint_files =
+      [];
   const
     _namespaces_check_args = [
       _namespaces,
@@ -428,13 +464,12 @@ async function
     _encoding_lengths =
       await _ls(
         _encoding_lengths_dir);
-  const
-    _text = [
-      "SHA256 checksum:",
+  _text = [
+    "SHA256 checksum:",
     `  ${_hash}`,
     "Available encoded chunks lengths:",
     `  ${_encodings_lengths}`
-    ];
+  ];
   for ( _line of _text ) {
     _echo(
       _line);
@@ -457,61 +492,174 @@ async function
         _encodings_dir,
         _encoding_length
       ]);
-    _publish_checkpoint_files =
+    _chunks_prefix =
+      _path_join([
+        _encodings_dir,
+        `${_hash}.${_encoding_type}`
+      ]);
+    _publish_checkpoint_file =
       _path_join([
         _encoding_dir,
         "checkpoint.publish"
       ]);
+    for ( _namespace of _namespaces ) {
+      _publish_checkpoint_files.push(
+        `${_publish_checkpoint_file}.${_namespace}`);
+    }
+    _encoding_dir_content =
+      await _ls(
+        _encoding_dir);
+    for ( _chunk of _encoding_dir_content) {
+      if ( _chunk.startsWith(
+             _chunks_prefix) ) {
+        _chunk =
+          _path_join([
+            _encoding_dir,
+            _chunk
+        ]);
+        _chunks.push(
+          _chunk);
+      }
+    }
+    _chunks_amount =
+      _chunks.length;
+    _text = [
+      "Chunk length:",
+      `  ${_encoding_length}`,
+      "Total chunks:",
+      `  ${_chunks_amount}`,
+    ];
+  if ( _file_exists(
+         _publish_checkpoint_file) ) {
+    _chunks_published =
+      Number(
+        _cat(
+          _publish_checkpoint_file));
+    _percentage_published =
+      ( _chunks_published * 100 ) /
+        _chunks_amount;
+    _msg =
+      "Chunks published:";
+    _text.push(
+      _msg);
+    _msg =
+      `  ${_chunks_published} (${_percentage_published}%)`;
+   _text.push(
+     _msg);
   }
-  // for _encoding_length in "${_encoding_lengths[@]}"; do
-  //   _encoding_dir="${_encodings_dir}/${_encoding_length}"
-  //   _publish_checkpoint_file="${_encoding_dir}/checkpoint.publish"
-  //   _lock_checkpoint_file="${_encoding_dir}/checkpoint.lock"
-  //   _chunks_prefix="${_encoding_dir}/${_hash}.base64"
-  //   for _chunk in "${_chunks_prefix}"*; do
-  //     _chunks+=(
-  //       "${_chunk}"
-  //     )
-  //   done
-  //   _chunks_amount="${#_chunks[@]}"
-  //   _msg=(
-  //     "Chunk length:"
-  //     "  ${_encoding_length}"
-  //     "Total chunks:"
-  //     "  ${_chunks_amount}"
-  //   )
-  //   if [[ -e "${_publish_checkpoint_file}" ]]; then
-  //     _chunks_published="$(
-  //       cat \
-  //         "${_publish_checkpoint_file}")"
-  //     _percentage_published="$((
-  //       ( "${_chunks_published}" * 100 ) /
-  //         "${_chunks_amount}" ))"
-  //     _msg+=(
-  //       "Chunks published:"
-  //       "  ${_chunks_published} (${_percentage_published}%)"
-  //     )
-  //   fi
-  //   if [[ -e "${_lock_checkpoint_file}" ]]; then
-  //     _chunks_locked="$(
-  //       cat \
-  //         "${_lock_checkpoint_file}")"
-  //     _percentage_locked="$((
-  //       ( "${_chunks_locked}" * 100 ) /
-  //         "${_chunks_amount}" ))"
-  //     _msg+=(
-  //       "Chunks locked:"
-  //       "  ${_chunks_locked} (${_percentage_locked}%)"
-  //     )
-  //   fi
-  //   printf \
-  //     "%s\n" \
-  //     "${_msg[@]}"
-  // done
+  if ( _file_exists(
+         _lock_checkpoint_file) ) {
+    _chunks_locked =
+      Number(
+        _cat(
+          _lock_checkpoint_file));
+    _percentage_locked =
+      ( _chunks_locked * 100 ) /
+        _chunks_amount;
+    _msg =
+      "Chunks locked:";
+    _text.push(
+      _msg);
+    _msg =
+      `  ${_chunks_locked} (${_percentage_locked}%)`;
+   _text.push(
+     _msg);
+  }
+  for ( _line of _text ) {
+    _echo(
+      _line);
+  }
 }
 
 async function
-  _stats_display() {
+  _stats_display(
+    _cache_dir) {
+  let
+    _cache_dir_status,
+    _chunks_total;
+  _chunks_total =
+    0;
+  const
+    _cache_dir_content =
+      await _ls(
+        _cache_dir);
+  const
+    _cache_dir_content_fingerprint =
+      await _sha256sum(
+        String(
+          _cache_dir_content);
+  const
+    _cache_status_path =
+      _path_join([
+        _cache_dir,
+        "cache-status"
+      ]);
+  const
+    _cache_size_path =
+      _path_join([
+        _cache_dir,
+        "cache-size"
+      ]);
+  if ( _file_exists(
+         _cache_status_path) ) {
+    _cache_dir_status =
+      _cat(
+        _cache_status_path);
+  }
+  else {
+    _cache_dir_status =
+      "";
+  }
+  if ( _cache_dir_content_fingerprint === _cache_dir_status ) {
+    _msg =
+      "No changes in the files list detected " +
+      "in the cache directory, re-using predetermined " +
+      "value.";
+    _msg_info(
+      _msg);
+    _size_total =
+      Number(
+        _cat(
+          _cache_size_path);
+  }
+  else {
+    _msg =
+      "Evaluating cache directory size.";
+    _size_total( 
+      _du);
+  }
+    ls \
+      "${_cache_dir}" |
+      sha256sum)"
+  )
+  if [[ "${_cache_dir_content}" == "${_cache_dir_status}" ]]; then
+    _msg=(
+      "No changes detected,"
+      "re-using pre-determined value."
+    )
+    _msg_info \
+      "${_msg[*]}"
+    _size_total="$(
+      cat \
+        "${_data_dir}/cache-size")"
+  elif [[ "${_cache_dir_content}" != "${_cache_dir_status}" ]]; then
+    _msg=(
+      "Evaluating cache directory size."
+    )
+    _msg_info \
+      "${_msg[*]}"
+    _size_total="$(
+      du \
+        -hs \
+        "${_cache_dir}")"
+    echo \
+      "${_size_total}" > \
+      "${_data_dir}/cache-size"
+    echo \
+      "${_cache_dir_content}" > \
+      "${_data_dir}/cache-status"
+  fi
+
   true;
 }
 
