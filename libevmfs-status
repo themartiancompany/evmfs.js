@@ -891,10 +891,20 @@ async function
                 _encoding_length] =
               _chunks.length;
             _file_info[
+              "lock"][
+                _encoding_type][
+                  _encoding_length] =
+              _lock_status;
+            _file_info[
               "publish"][
                 _encoding_type][
                   _encoding_length] =
-
+              _publish_status;
+            _file_info[
+              "verify"][
+                _encoding_type][
+                  _encoding_length] =
+              _verify_status;
           }
         }
       }
