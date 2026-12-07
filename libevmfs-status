@@ -679,7 +679,7 @@ async function
     _size_total =
       Number(
         _cat(
-          _cache_size_path);
+          _cache_size_path));
   }
   else {
     _msg =
