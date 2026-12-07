@@ -862,10 +862,15 @@ async function
                  `${_hash}.${_encoding_type}.`) ) {
             _chunks.append(
               _file);
-            else if ( _file.startsWith(
-                        "checkpoint.publish.") ) {
-              if 
 	    }
+            else {
+              _is_checkpoint_user(
+                _file);
+	    }
+            // else if ( _file.startsWith(
+            //             "checkpoint.publish.") ) {
+            //   if 
+	    // }
           }
           _encoding_length =
             Number(
