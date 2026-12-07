@@ -597,7 +597,7 @@ function
     _checkpoint_file_path =
       _path_join([
         _encoding_dir,
-        `${_hash}.checkpoint.${_operation_type}`
+        `checkpoint.${_operation_type}`
       ]);
     _checkpoint_exists =
       _file_exists(
@@ -614,6 +614,87 @@ function
     }
     _output.append(
       _value);
+  }
+  return _output;
+}
+
+function
+  _is_checkpoint_user(
+    _filename,
+    _operation_type) {
+  let
+    _output,
+    _operation,
+    _operation_type_get;
+  _output =
+    false;
+  const
+    _default =
+      "";
+  const
+    _operation_types = [
+      "lock",
+      "publish",
+      "verify"
+    ];
+  _operation_type_get =
+    false;
+  const
+    _operation_type_type =
+      typeof(
+        _operation_type);
+  if ( _operation_type_type === "undefined" ) {
+    _operation_type_get =
+      true;
+  }
+  if ( _operation_type_get ) {
+    _operation_type =
+      _default;
+  }
+  if ( _operation_type === "" ) {
+    for ( _op of _operation_types ) {
+      if ( _filename.startsWith(
+             `checkpoint.${_op}.`) ) {
+        _output =
+          true;
+        break;
+      }
+    }
+  }
+  else if ( _operation_type !== "" ) {
+    _op_unknown =
+      false;
+    for ( _op in _operation_types ) {
+      if ( _op === _operation_type ) {
+        _op_unknown =
+          true;
+        break;
+      }
+    }
+    if ( _op_unknown ) {
+      _msg =
+        "Unknown operation type " +
+        `'${_operation_type}'.`;
+      _msg_error(
+        _msg,
+        0);
+    }
+    _output =
+      _file.startsWith(
+        `checkpoint.${_operation_type}.`)
+
+  }
+  else {
+    _msg =
+      "Unknown value for operation type:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _operation_type);
+    _echo2(
+      _error);
+    throw _error;
   }
   return _output;
 }
@@ -635,7 +716,8 @@ async function
     _hashes,
     _lock_status,
     _publish_status,
-    _verify_status;
+    _verify_status,
+    _work_dir;
   _chunks_total =
     0;
   const
@@ -775,11 +857,15 @@ async function
               _error);
             throw _error;
           }
-          for ( _file of _encoding_dir ) {
+          for ( _file of _work_dir ) {
             if ( _file.startsWith(
                  `${_hash}.${_encoding_type}.`) ) {
             _chunks.append(
               _file);
+            else if ( _file.startsWith(
+                        "checkpoint.publish.") ) {
+              if 
+	    }
           }
           _encoding_length =
             Number(
@@ -797,14 +883,13 @@ async function
             _file_info[
               "chunks"][
               _encoding_type][
-                Number(
-                  _encoding_length)][
-                  ""] =
+                _encoding_length] =
               _chunks.length;
             _file_info[
               "publish"][
                 _encoding_type][
-                  _encoding_length
+                  _encoding_length] =
+
           }
         }
       }
