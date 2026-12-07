@@ -625,6 +625,7 @@ async function
     _cache_dir) {
   let
     _cache_dir_status,
+    _chunks,
     _chunks_total,
     _encoding_dir,
     _encoding_dir_status_global_args,
@@ -633,6 +634,7 @@ async function
     _encoding_types_dir_content,
     _file,
     _file_path,
+    _hashes,
     _lock_status,
     _publish_status,
     _verify_status;
@@ -709,6 +711,8 @@ async function
            _file_path) ) {
       _hash =
         _file;
+      _hashes.push(
+        _hash);
       _file_info =
         {};
       _file_info[
@@ -717,6 +721,9 @@ async function
       _file_info[
         "encodings"] =
         [];
+      _file_info[
+        "chunks"] =
+        {};
       _encoding_types_dir =
         _path_join([
           _cache_dir,
@@ -738,44 +745,83 @@ async function
         _encoding_dir_content =
           await _ls(
             _encoding_dir);
-        _encoding_dir_status_global_args = [
-          _hash,
-          _encoding_dir
-        ];
-        try {
-          [ _lock_status,
-            _publish_status,
-            _verify_status ] =
-          _encoding_dir_status_global.apply(
-            null,
-            _encoding_dir_status_global_args);
-        }
-        catch(
-          _error) {
-          _msg =
-            "Error running '_encoding_dir_status_global' " +
-            "with arguments:";
-          _msg_error(
-            _msg,
-            0);
-          _echo2(
-            _encoding_dir_status_global_args);
-          _echo2(
-            _error);
-          throw _error;
-        }
-        for ( _file of _encoding_dir ) {
-          if _file.startsWith(
-               `${_hash}.${_encoding_type}.`);
-          _chunks.append(
-            _file);
+        for ( _encoding_length of _encoding_dir_content ) {
+          _work_dir =
+            _path_join([
+              _encoding_dir,
+              _encoding_length
+            ]);
+          _encoding_dir_status_global_args = [
+            _hash,
+            _work_dir
+          ];
+          try {
+            [ _lock_status,
+              _publish_status,
+              _verify_status ] =
+            _encoding_dir_status_global.apply(
+              null,
+              _encoding_dir_status_global_args);
+          }
+          catch(
+            _error) {
+            _msg =
+              "Error running '_encoding_dir_status_global' " +
+              "with arguments:";
+            _msg_error(
+              _msg,
+              0);
+            _echo2(
+              _encoding_dir_status_global_args);
+            _echo2(
+              _error);
+            throw _error;
+          }
+          for ( _file of _encoding_dir ) {
+            if _file.startsWith(
+                 `${_hash}.${_encoding_type}.`);
+            _chunks.append(
+              _file);
+          }
+          _encoding_length =
+            Number(
+              _encoding_length);
+          if ( isNaN(
+                 _encoding_length) ) {
+            _msg =
+              `Directory '${_encoding_dir}' ` +
+              "should corresponds to an encoding length.";
+            _msg_error(
+              _msg,
+              0);
+          }
+          else {
+            _file_info[
+              "chunks"][
+              _encoding_type][
+                Number(
+                  _encoding_length)][
+                  ""] =
+              _chunks.length;
+            _file_info[
+              "publish"][
+                _encoding_type][
+                  _encoding_length
+          }
         }
       }
     }
+    _echo(
+      _file_info);
   }
-  _msg =
-    "Total files in the cache:"
-  true;
+  _text = [
+    `Total files in the cache:  ${_hashes.length}`,
+    `Total percentage written:  ${_hashes.length}`
+  ];
+  for ( _line of _text ) {
+    _echo(
+      _line);
+  }
 }
 
 async function
