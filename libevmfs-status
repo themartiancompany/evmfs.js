@@ -776,8 +776,8 @@ async function
             throw _error;
           }
           for ( _file of _encoding_dir ) {
-            if _file.startsWith(
-                 `${_hash}.${_encoding_type}.`);
+            if ( _file.startsWith(
+                 `${_hash}.${_encoding_type}.`) ) {
             _chunks.append(
               _file);
           }
