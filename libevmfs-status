@@ -323,7 +323,6 @@ async function
     _wallet_seeds) {
   let
     _chunk,
-    _chunks,
     _chunks_amount,
     _chunks_checked,
     _chunks_published,
@@ -331,7 +330,6 @@ async function
     _encoding_dir,
     _encoding_dir_content,
     _encoding_length,
-    _hash,
     _lock_checkpoint_file,
     _line,
     _msg,
@@ -390,7 +388,7 @@ async function
     _error) {
     _msg =
       "Error running '_namespaces_check' " +
-      "with arguments ''.";
+      "with arguments:";
     _msg_error(
       _msg,
       0);
@@ -648,7 +646,7 @@ async function
     _cache_dir_content_fingerprint =
       await _sha256sum(
         String(
-          _cache_dir_content);
+          _cache_dir_content));
   const
     _cache_status_path =
       _path_join([
