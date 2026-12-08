@@ -68,6 +68,11 @@ const
   _get =
     _libcrash._get;
 /* global
+     _ls */
+const
+  _ls =
+    _libcrash._ls;
+/* global
      _msg_error */
 const
   _msg_error =
