@@ -253,6 +253,7 @@ async function
       _msg);
     _namespaces_get =
       true;
+    }
   }
   else if ( _namespaces.length === "string" ) {
     if ( _namespaces.length < 1 ) {
@@ -264,6 +265,15 @@ async function
       _namespaces_get =
         true;
     }
+  }
+  else {
+    _msg =
+      "Unknown type " +
+      `'${_namespaces_type}' for namespaces ` +
+      "variable.";
+    _msg_error(
+      _msg,
+      0);
   }
   if ( _namespaces_get ) {
     try {
