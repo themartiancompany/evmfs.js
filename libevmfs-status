@@ -747,6 +747,8 @@ async function
     _cache_dir_status,
     _chunks,
     _chunks_total,
+    _download_dir,
+    _download_dir_exists,
     _encoding_dir,
     _encoding_dir_content,
     _encoding_dir_status_global_args,
