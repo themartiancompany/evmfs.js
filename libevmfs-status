@@ -369,6 +369,7 @@ async function
   _stats_file(
     _uri,
     _cache_dir,
+    _encoding_type,
     _chunk_length,
     _namespaces,
     _wallet_seeds) {
@@ -1334,6 +1335,7 @@ async function
     _input_uris,
     _namespaces,
     _wallet_seeds,
+    _encoding_type,
     _chunk_length) {
   let
     _cursor,
@@ -1440,6 +1442,7 @@ async function
         _stats_file_args = [
           _uri,
           _cache_dir,
+          _encoding_type,
           _chunk_length,
           _namespaces,
           _wallet_seeds
