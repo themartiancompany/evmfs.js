@@ -103,6 +103,11 @@ const
   _json_read =
     _libcrash._json_read;
 /* global
+     _json_write */
+const
+  _json_write =
+    _libcrash._json_write;
+/* global
      _ls */
 const
   _ls =
@@ -1410,7 +1415,7 @@ async function
         _cache_dir,
         _hash,
         "info.json"]);
-    _file_write(
+    _json_write(
       _file_info_path,
       _file_info);
     _files_info.push(
