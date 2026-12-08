@@ -539,7 +539,7 @@ async function
       _file_info_load_args);
     _echo2(
       _error);
-    throw _error);
+    throw _error;
   }
   const
     _publish_dir =
