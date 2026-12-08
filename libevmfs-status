@@ -769,13 +769,13 @@ async function
   const
     _cache_status_path =
       _path_join([
-        _cache_dir,
+        _data_dir,
         "cache-status"
       ]);
   const
     _cache_size_path =
       _path_join([
-        _cache_dir,
+        _data_dir,
         "cache-size"
       ]);
   const
@@ -1026,6 +1026,7 @@ async function
 async function
   _evmfs_status(
     _cache_dir,
+    _config_dir,
     _data_dir,
     _input_uris) {
   let

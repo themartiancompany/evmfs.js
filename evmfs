@@ -1141,6 +1141,8 @@ async function
       tasks_parallel,
       price_gas,
       cache_dir,
+      config_dir,
+      data_dir,
       user_level,
       input_files,
       output_files,

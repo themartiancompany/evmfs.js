@@ -369,6 +369,8 @@ async function
     _tasks_parallel,
     _price_gas,
     _cache_dir,
+    _config_dir,
+    _data_dir,
     _user_level,
     _input_files,
     _output_files,
@@ -478,6 +480,8 @@ async function
     const
       _evmfs_status_args = [
         _cache_dir,
+        _config_dir,
+        _data_dir,
         _input_uris
       ];
     try {
