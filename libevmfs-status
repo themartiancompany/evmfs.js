@@ -645,6 +645,11 @@ async function
         _encoding_dir,
         "checkpoint.publish"
       ]);
+    _lock_checkpoint_file =
+      _path_join([
+        _encoding_dir,
+        "checkpoint.lock"
+      ]);
     for ( _namespace of _namespaces ) {
       _publish_checkpoint_files.push(
         `${_publish_checkpoint_file}.${_namespace}`);
@@ -697,7 +702,7 @@ async function
             `'${_file_path}'.`;
           _msg_warning(
             _msg);
-	}
+        }
       }
     }
     _chunks_amount =
@@ -724,6 +729,24 @@ async function
       _msg);
     _msg =
       `  ${_chunks_published} (${_percentage_published}%)`;
+   _text.push(
+     _msg);
+  }
+  if ( _file_exists(
+         _verify_checkpoint_file) ) {
+    _chunks_verified =
+      Number(
+        _cat(
+          _verify_checkpoint_file));
+    _percentage_verified =
+      ( _chunks_verified * 100 ) /
+        _chunks_amount;
+    _msg =
+      "Chunks verified:";
+    _text.push(
+      _msg);
+    _msg =
+      `  ${_chunks_locked} (${_percentage_locked}%)`;
    _text.push(
      _msg);
   }
