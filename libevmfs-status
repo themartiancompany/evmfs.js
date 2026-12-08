@@ -763,8 +763,11 @@ async function
         _cache_dir,
         "cache-size"
       ]);
-  if ( _file_exists(
-         _cache_status_path) ) {
+  const
+    _cache_status_previous_exists =
+      _file_exists(
+        _cache_status_path);
+  if ( _cache_status_previous_exists ) {
     _cache_dir_status =
       _cat(
         _cache_status_path);
@@ -786,6 +789,13 @@ async function
           _cache_size_path));
   }
   else {
+    if ( ! _cache_status_path ) {
+      _msg =
+        "No previous cache size assessment " +
+        "detected.";
+      _msg_info(
+        _msg);
+    }
     _msg =
       "Evaluating cache directory size.";
     _msg_info(
