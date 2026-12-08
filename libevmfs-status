@@ -741,6 +741,16 @@ async function
       _file_exists(
         _verify_checkpoint_file);
   if ( _verify_checkpoint_file_exists ) {
+    if ( ! _publish_checkpoint_file_exists ) {
+      _msg =
+        "Chunks published:";
+      _text.push(
+        _msg);
+      _msg =
+        `  ${_chunks_total} (100%)`;
+      _text.push(
+        _msg);
+    }
     _chunks_verified =
       Number(
         _cat(
@@ -763,17 +773,17 @@ async function
       _file_exists(
         _lock_checkpoint_file);
   if ( _lock_checkpoint_file_exists ) {
-    if ( ! _publish_checkpoint_file_exists ) {
-      _msg =
-        "Chunks published:";
-      _text.push(
-        _msg);
-      _msg =
-        `  ${_chunks_total} (100%)`;
-      _text.push(
-        _msg);
-    }
     if ( ! _verify_checkpoint_file_exists ) {
+      if ( ! _publish_checkpoint_file_exists ) {
+        _msg =
+          "Chunks published:";
+        _text.push(
+          _msg);
+        _msg =
+          `  ${_chunks_total} (100%)`;
+        _text.push(
+          _msg);
+      }
       _msg =
         "Chunks verified:";
       _text.push(
