@@ -527,7 +527,7 @@ async function
     "SHA256 checksum:",
     `  ${_hash}`,
     "Available encoded chunks lengths:",
-    `  ${_encodings_lengths}`
+    `  ${_encoding_lengths}`
   ];
   for ( _line of _text ) {
     _echo(
