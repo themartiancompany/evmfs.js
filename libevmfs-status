@@ -1220,27 +1220,33 @@ async function
                 _encoding_type][
                   _encoding_length] =
                 _chunks.length;
-              _file_info[
-                "lock"][
-                  _encoding_type][
-                    _encoding_length] = {
-                "global":
-                  _lock_status
-                };
-              _file_info[
-                "publish"][
-                  _encoding_type][
-                    _encoding_length] = {
-                "global":
-                  _publish_status
-              };
-              _file_info[
-                "verify"][
-                  _encoding_type][
-                    _encoding_length] = {
-                "global":
-                  _verify_status
-                };
+              if ( _lock_status !== null ) {
+                _file_info[
+                  "lock"][
+                    _encoding_type][
+                      _encoding_length] = {
+                  "global":
+                    _lock_status
+                  };
+	      }
+              if ( _publish_status !== null ) {
+                _file_info[
+                  "publish"][
+                    _encoding_type][
+                      _encoding_length] = {
+                  "global":
+                    _publish_status
+                  };
+              }
+              if ( _verify_status !== null ) {
+                _file_info[
+                  "verify"][
+                    _encoding_type][
+                      _encoding_length] = {
+                  "global":
+                    _verify_status
+                  };
+              }
             }
           }
         }
