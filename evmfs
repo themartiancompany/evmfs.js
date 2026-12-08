@@ -578,7 +578,19 @@ async function
     "encoding",
     "skip",
     "n");
-  _tasks_parallel_auto_detect();
+  try {
+    _tasks_parallel_auto_detect();
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error auto-detecting " +
+      "amount of allowed parallel tasks.";
+    _msg_error(
+      _msg,
+      0);
+    throw _msg;
+  }
   _override_set(
     "user",
     "level",
@@ -1480,13 +1492,16 @@ else {
   _url_parse();
 }
 try {
-  _main();
+  await _main();
 }
 catch(
   _error) {
   const
     _msg =
       "Error running '_main'.";
+  _msg_error(
+    _msg,
+    0);
   _echo2(
     _error);
   _exit(

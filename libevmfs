@@ -262,6 +262,10 @@ function
     _call_auth =
       "y";
   }
+  else if ( _target_command === "status" ) {
+    _call_auth =
+      "n";
+  }
   else {
     _msg =
       `Unknown command '${_target_command}'.`;
@@ -517,6 +521,10 @@ function
       1;
   }
   else if ( _target_command === "publish" ) {
+    _tasks_parallel =
+      1;
+  }
+  else if ( _target_command === "status" ) {
     _tasks_parallel =
       1;
   }
