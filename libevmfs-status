@@ -753,6 +753,7 @@ async function
     _encoding_types_dir_content,
     _file,
     _file_path,
+    _hash,
     _hashes,
     _lock_status,
     _msg,
