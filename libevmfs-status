@@ -738,6 +738,7 @@ async function
     _lock_status,
     _msg,
     _publish_status,
+    _size_total,
     _verify_status,
     _work_dir;
   _chunks_total =
@@ -818,7 +819,9 @@ async function
       _quiet;
     _msg =
       "Cache directory's size is " +
-      `'${_size_total}' bytes.`;
+      `'${_size_total}' bytes. ` +
+      `writing size to '${_cache_size_path}' ` +
+      `and status to '${_cache_status_path}'.`;
     _msg_info(
       _msg);
     _file_write(
@@ -965,6 +968,7 @@ async function
       _file_info);
   }
   _text = [
+    `Cache size:  ${_size_total}`,
     `Total files in the cache:  ${_hashes.length}`,
     `Total percentage written:  ${_hashes.length}`
   ];
