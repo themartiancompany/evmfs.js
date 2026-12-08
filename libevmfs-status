@@ -761,6 +761,7 @@ function
     false;
   const
     _operation_types = [
+      "index",
       "lock",
       "publish",
       "verify"
@@ -776,38 +777,9 @@ function
     }
   }
   else if ( _operation_type !== "" ) {
-    _op_unknown =
-      false;
-    for ( _op in _operation_types ) {
-      if ( _op === _operation_type ) {
-        _op_unknown =
-          true;
-        break;
-      }
-    }
-    if ( _op_unknown ) {
-      _msg =
-        "Unknown operation type " +
-        `'${_operation_type}'.`;
-      _msg_error(
-        _msg,
-        0);
-    }
     _output =
       _file.startsWith(
         `checkpoint.${_operation_type}.`);
-  }
-  else {
-    _msg =
-      "Unknown value for operation type:";
-    _msg_error(
-      _msg,
-      0);
-    _echo2(
-      _operation_type);
-    _echo2(
-      _error);
-    throw _error;
   }
   return _output;
 }
@@ -816,28 +788,105 @@ function
   _checkpoints_user_extract(
     _file,
     _operation) {
+  let
+    _file_name,
+    _file_is_checkpoint,
+    _fingeprint,
+    _out,
+    _op;
+  const
+    _operation_types = [
+      "index",
+      "lock",
+      "publish",
+      "verify"
+    ];
   _operation =
     _operation_type_check(
       _operation);
-  const
-    _file_is_checkpoint_publish =
-     _is_checkpoint_user(
-       _file,
-       "publish");
-  if ( _operation === "" ) {
+  if ( _operation !== "" ) {
+    _file_is_checkpoint =
+      _is_checkpoint_user(
+        _file,
+        _operation);
+    if ( _file_is_checkpoint ) {
+      _file_name =
+        _basename(
+          _file);
+      _fingerprint =
+        _file.split( 
+          ".")[
+          2];
+      _checkpoint =
+        Number(
+          _cat(
+            _file));
+      _out = {
+        _fingerprint:
+          _checkpoint
+      };
+    }
   }
-  _file_info[
-    "publish"][
-      _encoding_type][
-        _encoding_length][
-          "namespace"] =
-  
+  else if ( _operation === "" ) {
+    _out =
+      {};
+    for ( _op of _operation_types ) {
+      _file_is_checkpoint =
+        _is_checkpoint_user(
+          _file,
+          _op);
+      if ( _file_is_checkpoint ) {
+        _file_name =
+          _basename(
+            _file);
+        _fingerprint =
+          _file.split( 
+            ".")[
+            2];
+        _out[
+          _fingerprint] =
+          {};
+        _checkpoint =
+          Number(
+            _cat(
+              _file));
+        _out[
+          _fingerprint][
+            op] =
+          _checkpoint;
+      }
+    }
+  }
+  return _out;
 }
 
-async function
+function
   _file_info_check(
     _file_info) {
   return _file_info;
+}
+
+function
+  _file_info_update(
+    _file_info,
+    _checkpoints) {
+  let
+    _fingerprints,
+    _operation;
+  const
+    _fingerprints =
+      Object.keys(
+        _checkpoints);
+  for ( _fingerprint of _fingerprints ) {
+    _operations =
+      Object.keys(
+        _checkpoints[
+          _fingerprint]);
+    for ( _operation of _operations ) {
+    _file_info[
+      ""][
+      ];
+  }
 }
 
 async function
@@ -1119,21 +1168,34 @@ async function
                 _file);
               }
               else {
+                _checkpoints =
+                  _checkpoints_user_extract(
+                    _file,
+                    "") {
+                _file_info =
+                  _file_info_update(
+                    _checkpoints);
+                // _file_info[
+                //   "lock"][
+                //     [_fingerprint][
+                //     _encoding_type][
+                //       _encoding_length] =
+                //   _lock_status;
                 // _is_checkpoint_user(
                 //   _file);
-                _file_is_checkpoint_publish =
-                  _is_checkpoint_user(
-                    _file,
-                    "publish");
-                if () {
-		}
-                _file_info[
-                  "publish"][
-                    _encoding_type][
-                      _encoding_length][
-                        "namespace"] =
-                
-                _file
+                // _file_is_checkpoint_publish =
+                //   _is_checkpoint_user(
+                //     _file,
+                //     "publish");
+                // if () {
+		// }
+                // _file_info[
+                //   "publish"][
+                //     _encoding_type][
+                //       _encoding_length][
+                //         "namespace"] =
+                // 
+                // _file
               }
               // else if ( _file.startsWith(
               //             "checkpoint.publish.") ) {
@@ -1161,18 +1223,24 @@ async function
               _file_info[
                 "lock"][
                   _encoding_type][
-                    _encoding_length] =
-                _lock_status;
+                    _encoding_length] = {
+                "global":
+                  _lock_status
+                };
               _file_info[
                 "publish"][
                   _encoding_type][
-                    _encoding_length] =
-                _publish_status;
+                    _encoding_length] = {
+                "global":
+                  _publish_status
+              };
               _file_info[
                 "verify"][
                   _encoding_type][
-                    _encoding_length] =
-                _verify_status;
+                    _encoding_length] = {
+                "global":
+                  _verify_status
+                };
             }
           }
         }
