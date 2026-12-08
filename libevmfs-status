@@ -1086,9 +1086,9 @@ async function
     `Total files in the cache:  ${_hashes.length}`,
     `Total percentage written:  ${_hashes.length}`
   ];
-  for ( _line of _text ) {
+  for ( _msg of _text ) {
     _echo(
-      _line);
+      _msg);
   }
 }
 
