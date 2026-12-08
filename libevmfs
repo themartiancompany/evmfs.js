@@ -148,7 +148,7 @@ const
       "./libevmfs-status");
 const
   _evmfs_status =
-    _libevmfs_publish_module._evmfs_status;
+    _libevmfs_status_module._evmfs_status;
 const
   _common_module =
     await import(
@@ -477,7 +477,8 @@ async function
   else if ( _target_command === "status" ) {
     const
       _evmfs_status_args = [
-        "tomorrow"
+        _cache_dir,
+        _input_uris
       ];
     try {
       _return =
