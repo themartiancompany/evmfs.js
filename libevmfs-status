@@ -1421,11 +1421,15 @@ async function
         //   "file";
         _stats_file_args = [
           _uri,
-          _cache_dir
+          _cache_dir,
+          _chunk_length,
+          _namespaces,
+          _wallet_seeds
         ];
         try {
-          await _stats_file(
-            _uri);
+          await _stats_file.apply(
+            null,
+            _stats_file_args);
         }
         catch(
           _error) {
