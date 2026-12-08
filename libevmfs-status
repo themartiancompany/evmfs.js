@@ -1057,6 +1057,10 @@ async function
       _error);
     throw _error;
   }
+  const
+    _data_dir_check_args = [
+      _data_dir,
+    ];
   try {
     _data_dir =
       await _data_dir_check.apply(
