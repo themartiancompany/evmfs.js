@@ -843,7 +843,8 @@ async function
       _msg);
     _file_write(
       _cache_size_path,
-      _size_total);
+      String(
+        _size_total));
     _file_write(
       _cache_status_path,
       _cache_dir_content_fingerprint);
