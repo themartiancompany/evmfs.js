@@ -612,8 +612,32 @@ async function
     "retries",
     "max",
     3);
-  _call_auth_auto_detect();
-  _input_files_auto_detect();
+  try {
+    _call_auth_auto_detect();
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error auto-detecting call " +
+      "authentication value.";
+    _msg_error(
+      _msg,
+      0);
+    throw _error;
+  }
+  try {
+    _input_files_auto_detect();
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error auto-detecting input " +
+      "files.";
+    _msg_error(
+      _msg,
+      0);
+    throw _error;
+  }
   try {
     _input_uris_auto_detect();
   }
