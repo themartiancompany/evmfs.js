@@ -494,7 +494,7 @@ async function
     catch(
       _error) {
       _msg =
-        "Error running '_evmfs_publish' " +
+        "Error running '_evmfs_status' " +
         "with arguments:";
       _msg_error(
         _msg,

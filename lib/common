@@ -1758,6 +1758,46 @@ async function
 }
 
 function
+  _input_files_check(
+    _input_files) {
+  let
+    _exists,
+    _file,
+    _real_name;
+  const
+    _input_files_dict =
+      {};
+  for ( _file of _input_files ) {
+    _exists =
+      _file_exists(
+        _file);
+    if ( ! _exists ) {
+      const
+        _msg =
+          `File '${_file}' ` +
+          "does not exist.";
+      _msg_error(
+        _msg,
+        0);
+      throw _msg;
+    }
+    else {
+      _real_name =
+        _realpath(
+          _file);
+      _input_files_dict[
+        _real_name] =
+          1;
+    }
+  }
+  const
+    _input_files_set =
+      Object.keys(
+        _input_files_dict);
+  return _input_files_set;
+}
+
+function
   _input_files_auto_detect() {
   let
     _input_files;
@@ -1787,6 +1827,8 @@ function
         "args");
   if ( _target_command === "publish" ||
        _target_command === "status" ) {
+    _echo2(
+      "hurr");
     if ( _target_key != "" ) {
       _input_files.push(
         _target_key);

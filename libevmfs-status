@@ -1379,6 +1379,7 @@ async function
       _input_files.length;
   if ( _uris_amount < 1 &&
        _files_amount < 1 ) {
+    _exit(1);
     const
       _stats_display_args = [
         _cache_dir,
