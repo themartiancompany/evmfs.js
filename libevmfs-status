@@ -721,6 +721,7 @@ function
         false;
       break;
     }
+  }
   if ( _operation_unknown ) {
     _msg =
       `Unknown operation '${_operation_type}'`;
