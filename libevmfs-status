@@ -888,7 +888,7 @@ async function
   for ( _file of _cache_dir_content) {
     _file_path =
       _path_join([
-        _cache_dir_content,
+        _cache_dir,
         _file
       ]);
     if ( _dir_exists(
