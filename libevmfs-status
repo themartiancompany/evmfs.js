@@ -68,6 +68,11 @@ const
   _get =
     _libcrash._get;
 /* global
+     _global_get */
+const
+  _global_get =
+    _libcrash._global_get;
+/* global
      _ls */
 const
   _ls =
@@ -731,6 +736,7 @@ async function
     _file_path,
     _hashes,
     _lock_status,
+    _msg,
     _publish_status,
     _verify_status,
     _work_dir;
@@ -782,9 +788,28 @@ async function
   else {
     _msg =
       "Evaluating cache directory size.";
+    _msg_info(
+      _msg);
+    _global =
+      _global_get();
+    const
+      _quiet =
+        _global[
+          "quiet"];
+    _global[
+      "quiet"] =
+      "y";
     _size_total =
       _du(
         _cache_dir);
+    _global[
+      "quiet"] =
+      _quiet;
+    _msg =
+      "Cache directory's size is " +
+      `'${_size_total}' bytes.`;
+    _msg_info(
+      _msg);
     _file_write(
       _cache_size_path,
       _size_total);
