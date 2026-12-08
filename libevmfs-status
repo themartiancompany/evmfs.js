@@ -568,7 +568,7 @@ async function
       ]);
     _chunks_prefix =
       _path_join([
-        _encodings_dir,
+        _encoding_dir,
         `${_hash}.${_encoding_type}`
       ]);
     _publish_checkpoint_file =
