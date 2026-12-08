@@ -98,6 +98,11 @@ const
   _global_get =
     _libcrash._global_get;
 /* global
+     _json_read */
+const
+  _json_read =
+    _libcrash._json_read;
+/* global
      _ls */
 const
   _ls =
@@ -369,7 +374,30 @@ async function
 }
 
 async function
-  _file_info_read() {
+  _file_info_read(
+    _cache_dir,
+    _hash) {
+  const 
+    _file_info_path =
+      _path_join([
+        _cache_dir,
+        _hash,
+        "info.json"
+      ]);
+  const
+    _file_info_exists =
+      _file_exists(
+        _file_info_path);
+  if ( _file_info_exists ) {
+    _file_info =
+      _json_read(
+        _file_info_path);
+  }
+  else {
+    _file_info =
+      {};
+  }
+  return _file_info;
 }
 
 async function
@@ -390,6 +418,8 @@ async function
     _encoding_dir,
     _encoding_dir_content,
     _encoding_length,
+    _file_info,
+    _file_info_keys,
     _lock_checkpoint_file,
     _line,
     _msg,
@@ -487,15 +517,15 @@ async function
       await _file_hash(
         _uri);
   const
-    _file_info_load_args = [
+    _file_info_read_args = [
       _cache_dir,
       _hash
     ];
   try {
     _file_info =
-      _file_info_load.apply(
+      _file_info_read.apply(
         null,
-        _file_info_load_args);
+        _file_info_read_args);
   }
   catch(
     _error) {
@@ -611,6 +641,23 @@ async function
     for ( _namespace of _namespaces ) {
       _publish_checkpoint_files.push(
         `${_publish_checkpoint_file}.${_namespace}`);
+    }
+    _file_info_keys =
+      Object.keys(
+        _file_info);
+    if ( 0 < _file_info_keys.length ) {
+      if ( _encoding_type in _file_info[
+                                 "encodings"] ) {
+        if ( _encoding_length in _file_info[
+                                   "chunks"][
+                                     _encoding_type] ) {
+          _chunks_amount =
+            _file_info[
+              "chunks"][
+                _encoding_type][
+                  _encoding_length];
+        }
+      }
     }
     _encoding_dir_content =
       await _ls(
