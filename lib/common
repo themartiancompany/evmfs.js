@@ -50,6 +50,9 @@ const
   _cache_user_init =
     _libcrash._cache_user_init;
 const
+  _data_dir_user_init =
+    _libcrash._data_dir_user_init;
+const
   _dir_exists =
     _libcrash._dir_exists;
 const
@@ -554,6 +557,70 @@ function
     throw _msg;
   }
   return _path;
+}
+
+function
+  _data_dir_check(
+    _data_dir) {
+  let
+    _data_dir_get,
+    _msg;
+  const
+    _data_dir_type =
+      typeof(
+        _data_dir);
+  if ( _data_dir_type === "undefined" ) {
+    _msg =
+      "Data directory undefined, " +
+      "setting default.";
+    _msg_info(
+      _msg);
+    _data_dir_get =
+      true;
+  }
+  else if ( _data_dir_type === "string" ) {
+    if ( _data_dir.length < 1 ) {
+      _msg =
+        "Data directory is an empty string, " +
+        "setting default.";
+      _msg_info(
+        _msg);
+      _data_dir_get =
+        true;
+    }
+  }
+  else {
+    _msg =
+      `Unknown type '${_data_dir_type}' ` +
+      "for variable 'data_directory'. " +
+      "Allowed type is string with value " +
+      "an existing directory, except if value " +
+      "corresponds to the XDG directory.";
+    _msg_error(
+      _msg,
+      0);
+    throw _msg;
+  }
+  if ( _data_dir_get ) {
+    try {
+      [ _data_dir ] =
+        _data_dir_user_init(
+          "evmfs");
+    }
+    catch(
+      _error) {
+      _msg =
+        "Error running '_data_user_init' " +
+        "with argument 'evmfs'.";
+      _msg_error(
+        _msg,
+        0);
+      _echo2(
+        _error);
+      throw _error;
+    }
+  }
+  return _data_dir;
 }
 
 async function

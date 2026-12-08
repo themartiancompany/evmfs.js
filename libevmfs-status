@@ -130,6 +130,9 @@ const
   _cache_dir_check =
     _common_module._cache_dir_check;
 const
+  _data_dir_check =
+    _common_module._data_dir_check;
+const
   _file_hash =
     _common_module._file_hash;
 // const
@@ -732,7 +735,8 @@ function
 
 async function
   _stats_display(
-    _cache_dir) {
+    _cache_dir,
+    _data_dir) {
   let
     _cache_dir_status,
     _chunks,
@@ -1022,6 +1026,7 @@ async function
 async function
   _evmfs_status(
     _cache_dir,
+    _data_dir,
     _input_uris) {
   let
     _cursor,
@@ -1051,13 +1056,34 @@ async function
       _error);
     throw _error;
   }
+  try {
+    _data_dir =
+      await _data_dir_check.apply(
+        null,
+        _data_dir_check_args);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_data_dir_check' " +
+      "with arguments:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _data_dir_check_args);
+    _echo2(
+      _error);
+    throw _error;
+  }
   const
     _uris_amount =
       _input_uris.length;
   if ( _uris_amount < 1 ) {
     const
       _stats_display_args = [
-        _cache_dir
+        _cache_dir,
+        _data_dir
       ];
     try {
       _stats_displayed =
