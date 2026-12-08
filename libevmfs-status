@@ -380,6 +380,7 @@ async function
     _chunk,
     _chunks_amount,
     _chunks_checked,
+    _chunks_prefix,
     _chunks_published,
     _chunks_locked,
     _encoding_dir,
