@@ -754,6 +754,7 @@ async function
     _encoding_type,
     _encoding_types_dir,
     _encoding_types_dir_content,
+    _encoding_types_dir_exists,
     _file,
     _file_info,
     _file_path,
@@ -935,119 +936,124 @@ async function
           _hash,
           "publish" 
         ]);
-      _encoding_types_dir_content =
-        await _ls(
+      _encoding_types_dir_exists =
+        _dir_exists(
           _encoding_types_dir);
-      for ( _encoding_type of _encoding_types_dir_content ) {
-        _file_info[
-          "encodings"].push(
-          _encoding_type);
-        _file_info[
-          "chunks"][
-            _encoding_type] =
-          {};
-        _file_info[
-          "lock"][
-            _encoding_type] =
-          {};
-        _file_info[
-          "publish"][
-            _encoding_type] =
-          {};
-        _file_info[
-          "verify"][
-            _encoding_type] =
-          {};
-        _encoding_dir =
-          _path_join([
-            _encoding_types_dir,
-            _encoding_type
-          ]);
-        _encoding_dir_content =
+      if ( _encoding_types_dir_exists ) {
+        _encoding_types_dir_content =
           await _ls(
-            _encoding_dir);
-        for ( _encoding_length of _encoding_dir_content ) {
-          _work_dir =
+            _encoding_types_dir);
+        for ( _encoding_type of _encoding_types_dir_content ) {
+          _file_info[
+            "encodings"].push(
+            _encoding_type);
+          _file_info[
+            "chunks"][
+              _encoding_type] =
+            {};
+          _file_info[
+            "lock"][
+              _encoding_type] =
+            {};
+          _file_info[
+            "publish"][
+              _encoding_type] =
+            {};
+          _file_info[
+            "verify"][
+              _encoding_type] =
+            {};
+          _encoding_dir =
             _path_join([
-              _encoding_dir,
-              _encoding_length
+              _encoding_types_dir,
+              _encoding_type
             ]);
-          _encoding_dir_status_global_args = [
-            _hash,
-            _work_dir
-          ];
-          try {
-            [ _lock_status,
-              _publish_status,
-              _verify_status ] =
-            _encoding_dir_status_global.apply(
-              null,
-              _encoding_dir_status_global_args);
-          }
-          catch(
-            _error) {
-            _msg =
-              "Error running '_encoding_dir_status_global' " +
-              "with arguments:";
-            _msg_error(
-              _msg,
-              0);
-            _echo2(
-              _encoding_dir_status_global_args);
-            _echo2(
-              _error);
-            throw _error;
-          }
-          _chunks =
-            [];
-          for ( _file of _work_dir ) {
-            if ( _file.startsWith(
-                 `${_hash}.${_encoding_type}.`) ) {
-            _chunks.push(
-              _file);
+          _encoding_dir_content =
+            await _ls(
+              _encoding_dir);
+          for ( _encoding_length of _encoding_dir_content ) {
+            _work_dir =
+              _path_join([
+                _encoding_dir,
+                _encoding_length
+              ]);
+            _encoding_dir_status_global_args = [
+              _hash,
+              _work_dir
+            ];
+            try {
+              [ _lock_status,
+                _publish_status,
+                _verify_status ] =
+              _encoding_dir_status_global.apply(
+                null,
+                _encoding_dir_status_global_args);
+            }
+            catch(
+              _error) {
+              _msg =
+                "Error running '_encoding_dir_status_global' " +
+                "with arguments:";
+              _msg_error(
+                _msg,
+                0);
+              _echo2(
+                _encoding_dir_status_global_args);
+              _echo2(
+                _error);
+              throw _error;
+            }
+            _chunks =
+              [];
+            for ( _file of _work_dir ) {
+              if ( _file.startsWith(
+                   `${_hash}.${_encoding_type}.`) ) {
+              _chunks.push(
+                _file);
+              }
+              else {
+                _is_checkpoint_user(
+                  _file);
+              }
+              // else if ( _file.startsWith(
+              //             "checkpoint.publish.") ) {
+              //   if 
+              // }
+            }
+            _encoding_length =
+              Number(
+                _encoding_length);
+            if ( isNaN(
+                   _encoding_length) ) {
+              _msg =
+                `Directory '${_encoding_dir}' ` +
+                "should corresponds to an encoding length.";
+              _msg_error(
+                _msg,
+                0);
             }
             else {
-              _is_checkpoint_user(
-                _file);
+              _file_info[
+                "chunks"][
+                _encoding_type][
+                  _encoding_length] =
+                _chunks.length;
+              _file_info[
+                "lock"][
+                  _encoding_type][
+                    _encoding_length] =
+                _lock_status;
+              _file_info[
+                "publish"][
+                  _encoding_type][
+                    _encoding_length] =
+                _publish_status;
+              _file_info[
+                "verify"][
+                  _encoding_type][
+                    _encoding_length] =
+                _verify_status;
             }
-            // else if ( _file.startsWith(
-            //             "checkpoint.publish.") ) {
-            //   if 
-            // }
-          }
-          _encoding_length =
-            Number(
-              _encoding_length);
-          if ( isNaN(
-                 _encoding_length) ) {
-            _msg =
-              `Directory '${_encoding_dir}' ` +
-              "should corresponds to an encoding length.";
-            _msg_error(
-              _msg,
-              0);
-          }
-          else {
-            _file_info[
-              "chunks"][
-              _encoding_type][
-                _encoding_length] =
-              _chunks.length;
-            _file_info[
-              "lock"][
-                _encoding_type][
-                  _encoding_length] =
-              _lock_status;
-            _file_info[
-              "publish"][
-                _encoding_type][
-                  _encoding_length] =
-              _publish_status;
-            _file_info[
-              "verify"][
-                _encoding_type][
-                  _encoding_length] =
-              _verify_status;
           }
         }
       }
