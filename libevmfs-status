@@ -780,7 +780,7 @@ function
   }
   else if ( _operation_type !== "" ) {
     _output =
-      _file.startsWith(
+      _filename.startsWith(
         `checkpoint.${_operation_type}.`);
   }
   return _output;
