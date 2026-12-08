@@ -714,15 +714,19 @@ async function
       `  ${_chunks_amount}`,
     ];
   }
-  if ( _file_exists(
-         _publish_checkpoint_file) ) {
+  const
+    _publish_checkpoint_file_exists =
+      _file_exists(
+        _publish_checkpoint_file);
+  if ( _publish_checkpoint_file_exists ) {
     _chunks_published =
       Number(
         _cat(
           _publish_checkpoint_file));
     _percentage_published =
-      ( _chunks_published * 100 ) /
-        _chunks_amount;
+      Math.floor(
+        ( _chunks_published * 100 ) /
+          _chunks_amount);
     _msg =
       "Chunks published:";
     _text.push(
@@ -732,15 +736,19 @@ async function
    _text.push(
      _msg);
   }
-  if ( _file_exists(
-         _verify_checkpoint_file) ) {
+  const
+    _verify_checkpoint_file_exists =
+      _file_exists(
+        _verify_checkpoint_file);
+  if ( _verify_checkpoint_file_exists ) {
     _chunks_verified =
       Number(
         _cat(
           _verify_checkpoint_file));
     _percentage_verified =
-      ( _chunks_verified * 100 ) /
-        _chunks_amount;
+      Math.floor(
+        ( _chunks_verified * 100 ) /
+          _chunks_amount);
     _msg =
       "Chunks verified:";
     _text.push(
@@ -750,15 +758,39 @@ async function
    _text.push(
      _msg);
   }
-  if ( _file_exists(
-         _lock_checkpoint_file) ) {
+  const
+    _lock_checkpoint_file_exists =
+      _file_exists(
+        _lock_checkpoint_file);
+  if ( _lock_checkpoint_file_exists ) {
+    if ( ! _publish_checkpoint_file_exists ) {
+      _msg =
+        "Chunks published:";
+      _text.push(
+        _msg);
+      _msg =
+        `  ${_chunks_total} (100%)`;
+      _text.push(
+        _msg);
+    }
+    if ( ! _verify_checkpoint_file_exists ) {
+      _msg =
+        "Chunks verified:";
+      _text.push(
+        _msg);
+      _msg =
+        `  ${_chunks_total} (100%)`;
+      _text.push(
+        _msg);
+    }
     _chunks_locked =
       Number(
         _cat(
           _lock_checkpoint_file));
     _percentage_locked =
-      ( _chunks_locked * 100 ) /
-        _chunks_amount;
+      Math.floor(
+        ( _chunks_locked * 100 ) /
+          _chunks_amount);
     _msg =
       "Chunks locked:";
     _text.push(
