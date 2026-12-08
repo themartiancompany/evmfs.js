@@ -552,6 +552,10 @@ function
     _tasks_parallel =
       1;
   }
+  else if ( _target_command === "" ) {
+    _tasks_parallel =
+      1;
+  }
   else {
     _msg =
       `Unknown command '${_target_command}'.`;
