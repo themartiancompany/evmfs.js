@@ -380,7 +380,7 @@ async function
     _chunk,
     _chunks_amount,
     _chunks_checked,
-    _chunks_prefix,
+    _chunks_file_name_prefix,
     _chunks_published,
     _chunks_locked,
     _encoding_dir,
@@ -567,11 +567,13 @@ async function
         _encoding_lengths_dir,
         _encoding_length
       ]);
-    _chunks_prefix =
-      _path_join([
-        _encoding_dir,
-        `${_hash}.${_encoding_type}`
-      ]);
+    _chunks_file_name_prefix =
+        `${_hash}.${_encoding_type}`;
+    // _chunks_prefix =
+    //   _path_join([
+    //     _encoding_dir,
+    //     _chunks_file_name_prefix
+    //   ]);
     _publish_checkpoint_file =
       _path_join([
         _encoding_dir,
@@ -586,7 +588,7 @@ async function
         _encoding_dir);
     for ( _chunk of _encoding_dir_content) {
       if ( _chunk.startsWith(
-             _chunks_prefix) ) {
+             _chunks_file_name_prefix) ) {
         _chunk =
           _path_join([
             _encoding_dir,
