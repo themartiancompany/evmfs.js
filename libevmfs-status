@@ -747,11 +747,13 @@ async function
     _chunks,
     _chunks_total,
     _encoding_dir,
+    _encoding_dir_content,
     _encoding_dir_status_global_args,
     _encoding_type,
     _encoding_types_dir,
     _encoding_types_dir_content,
     _file,
+    _file_info,
     _file_path,
     _hash,
     _lock_status,
@@ -927,7 +929,7 @@ async function
           _encoding_types_dir);
       for ( _encoding_type of _encoding_types_dir_content ) {
         _file_info[
-          "encodings"].append(
+          "encodings"].push(
           _encoding_type);
         _encoding_dir =
           _path_join([
