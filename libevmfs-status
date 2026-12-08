@@ -275,6 +275,7 @@ async function
     _namespaces,
     _wallet_seeds) {
   let
+    _msg,
     _namespaces_check_args,
     _namespaces_get,
     _seed;
