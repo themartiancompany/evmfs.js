@@ -644,7 +644,7 @@ function
     if ( _checkpoint_exists ) {
       _value =
         Number(
-          _file_read(
+          _cat(
             _checkpoint_file_path));
     }
     else {
