@@ -113,11 +113,6 @@ const
   _path_join =
     _libcrash._path_join;
 /* global
-     _realpath */
-const
-  _realpath =
-    _libcrash._realpath;
-/* global
      _require */
 const
   _require =

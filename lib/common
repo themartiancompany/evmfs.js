@@ -94,6 +94,9 @@ const
   _path_join =
     _libcrash._path_join;
 const
+  _realpath =
+    _libcrash._realpath;
+const
   _require =
     _libcrash._require;
 const
