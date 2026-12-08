@@ -596,11 +596,14 @@ async function
           _chunk);
       }
       else {
-        _msg =
-          "Found unexpected file " +
-          `'${_chunk}'.`;
-        _msg_warning(
-          _msg);
+        if ( ! _chunk.startsWith(
+                 "checkpoint.") ) {
+          _msg =
+            "Found unexpected file " +
+            `'${_chunk}'.`;
+          _msg_warning(
+            _msg);
+	}
       }
     }
     _chunks_amount =
