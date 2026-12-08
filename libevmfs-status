@@ -920,6 +920,15 @@ async function
       _file_info[
         "chunks"] =
         {};
+      _file_info[
+        "lock"] =
+        {};
+      _file_info[
+        "publish"] =
+        {};
+      _file_info[
+        "verify"] =
+        {};
       _encoding_types_dir =
         _path_join([
           _cache_dir,
