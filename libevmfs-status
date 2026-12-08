@@ -1412,8 +1412,7 @@ async function
         "info.json"]);
     _file_write(
       _file_info_path,
-      String(
-        _file_info));
+      _file_info);
     _files_info.push(
       _file_info);
   }
@@ -1506,7 +1505,6 @@ async function
       _input_files.length;
   if ( _uris_amount < 1 &&
        _files_amount < 1 ) {
-    _exit(1);
     const
       _stats_display_args = [
         _cache_dir,
