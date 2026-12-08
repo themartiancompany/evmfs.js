@@ -595,6 +595,13 @@ async function
         _chunks.push(
           _chunk);
       }
+      else {
+        _msg =
+          "Found unexpected file " +
+          `'${_chunk}'.`;
+        _msg_warning(
+          _msg);
+      }
     }
     _chunks_amount =
       _chunks.length;
