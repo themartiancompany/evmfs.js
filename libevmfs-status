@@ -1179,7 +1179,7 @@ async function
                 _checkpoints =
                   _checkpoints_user_extract(
                     _file,
-                    "") {
+                    "");
                 _file_info =
                   _file_info_update(
                     _file_info,
