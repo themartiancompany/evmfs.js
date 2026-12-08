@@ -325,6 +325,10 @@ function
     _call_timeout =
       60000;
   }
+  else if ( _target_command === "status" ) {
+    _call_timeout =
+      60000;
+  }
   else {
     _msg =
       `Unknown command '${_target_command}'.`;
