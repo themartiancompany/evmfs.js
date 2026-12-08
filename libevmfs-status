@@ -776,6 +776,9 @@ async function
   _chunks_total =
     0;
   const
+    _files_info =
+      [];
+  const
     _hashes =
       [];
   const
@@ -1083,7 +1086,7 @@ async function
           0;
       }
     }
-    _echo2(
+    _files_info.push(
       _file_info);
   }
   _text = [
@@ -1095,6 +1098,7 @@ async function
     _echo(
       _msg);
   }
+  return _files_info;
 }
 
 async function
@@ -1105,6 +1109,7 @@ async function
     _input_uris) {
   let
     _cursor,
+    _files_info,
     _msg,
     _stats_displayed,
     _uri;
@@ -1166,7 +1171,7 @@ async function
         _data_dir
       ];
     try {
-      _stats_displayed =
+      _files_info =
         await _stats_display.apply(
           null,
           _stats_display_args);
@@ -1182,6 +1187,7 @@ async function
         _error);
       throw _error;
     }
+    return _files_info;
   }
   for ( [ _index,
           _uri ] of _enumerate(
