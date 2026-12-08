@@ -663,9 +663,10 @@ function
     _operation_type) {
   let
     _output,
+    _op,
+    _op_unknown,
     _operation,
-    _operation_type_get,
-    _op_unknown;
+    _operation_type_get;
   _output =
     false;
   const
