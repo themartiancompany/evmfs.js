@@ -686,7 +686,7 @@ function
   const
     _operation_type_type =
       typeof(
-        operation_type);
+        _operation_type);
   if ( _operation_type_type === "undefined" ) {
     _msg =
       "Operation type is undefined, " +
@@ -1293,7 +1293,8 @@ async function
         "info.json"]);
     _file_write(
       _file_info_path,
-      _file_info);
+      String(
+        _file_info));
     _files_info.push(
       _file_info);
   }
