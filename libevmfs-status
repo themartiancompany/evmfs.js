@@ -836,7 +836,7 @@ async function
       _quiet;
     _size_total_mb =
       _size_total /
-        1000000;
+        1048576;
     _msg =
       "Cache directory's size is " +
       `'${_size_total}' bytes ('${_size_total_mb}' MB). ` +
