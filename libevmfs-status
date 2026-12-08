@@ -768,6 +768,13 @@ async function
    _text.push(
      _msg);
   }
+  else {
+    _msg =
+      "Found no 'lock' checkpoint at " +
+      `'${_lock_checkpoint_file}'.`;
+    _msg_info(
+      _msg);
+  }
   for ( _line of _text ) {
     _echo(
       _line);
