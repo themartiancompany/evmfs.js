@@ -800,7 +800,7 @@ async function
           _cache_size_path));
   }
   else {
-    if ( ! _cache_status_path ) {
+    if ( ! _cache_status_previous_exists ) {
       _msg =
         "No previous cache size assessment " +
         "detected.";
@@ -808,11 +808,17 @@ async function
         _msg);
     }
     else {
-      _msg =
+      const
+        _text = [
         "Previous cache size assessment existing, " +
-        "but changes have been detected in the cache directory.";
-      _msg_info(
-        _msg);
+        "but changes have been detected in the cache directory.",
+        `Previous cache status: '${_cache_dir_status}'`,
+        `Current cache status: '${_cache_dir_content_fingerprint}'`,
+	];
+      for ( _msg of _text) {
+        _msg_info(
+          _msg);
+      }
     }
     _msg =
       "Evaluating cache directory size.";
