@@ -754,7 +754,6 @@ async function
     _file,
     _file_path,
     _hash,
-    _hashes,
     _lock_status,
     _msg,
     _publish_status,
@@ -764,6 +763,9 @@ async function
     _work_dir;
   _chunks_total =
     0;
+  const
+    _hashes =
+      [];
   const
     _cache_dir_content =
       await _ls(
