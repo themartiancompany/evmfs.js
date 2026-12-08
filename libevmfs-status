@@ -871,7 +871,6 @@ function
     _file_info,
     _checkpoints) {
   let
-    _fingerprints,
     _operation;
   const
     _fingerprints =
