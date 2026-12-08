@@ -747,7 +747,7 @@ async function
       _text.push(
         _msg);
       _msg =
-        `  ${_chunks_total} (100%)`;
+        `  ${_chunks_amount} (100%)`;
       _text.push(
         _msg);
     }
@@ -780,7 +780,7 @@ async function
         _text.push(
           _msg);
         _msg =
-          `  ${_chunks_total} (100%)`;
+          `  ${_chunks_amount} (100%)`;
         _text.push(
           _msg);
       }
@@ -789,7 +789,7 @@ async function
       _text.push(
         _msg);
       _msg =
-        `  ${_chunks_total} (100%)`;
+        `  ${_chunks_amount} (100%)`;
       _text.push(
         _msg);
     }
