@@ -529,17 +529,32 @@ async function
     _echo(
       _line);
   }
-  if ( ! _encoding_lengths.includes(
-           String(
-             _chunk_length)) ) {
-    _msg =
-      "Encoding with length " +
-      `'${_chunk_length}' not found ` +
-      "in existing fixed size " +
-      `'${_encoding_type}' encoding type ` +
-      "encodings.";
-    _msg_warning(
-      _msg);
+  const
+    _chunk_length_type =
+      typeof(
+        _chunk_length);
+  if ( _chunk_length_type === "number" ) {
+    if ( _chunk_length < 1 ) {
+      _msg =
+        "Chunk length should be a positive " +
+        "integer.";
+      _msg_error(
+        _msg,
+        0);
+      throw _msg;
+    }
+    if ( ! _encoding_lengths.includes(
+             String(
+               _chunk_length)) ) {
+      _msg =
+        "Encoding with length " +
+        `'${_chunk_length}' not found ` +
+        "in existing fixed size " +
+        `'${_encoding_type}' encoding type ` +
+        "encodings.";
+      _msg_warning(
+        _msg);
+    }
   }
   for ( _encoding_length of _encoding_lengths ) {
     _encoding_dir =
@@ -1422,7 +1437,7 @@ async function
         _stats_file_args = [
           _uri,
           _cache_dir,
-          _chunk_length,
+          "",
           _namespaces,
           _wallet_seeds
         ];
