@@ -828,7 +828,7 @@ async function
     _global[
       "quiet"] =
       "y";
-    _size_total =
+    [ _size_total ] =
       _du(
         _cache_dir);
     _global[
