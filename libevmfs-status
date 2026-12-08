@@ -799,8 +799,8 @@ async function
     }
     else {
       _msg =
-        "Previous cache size assessment detected " +
-        "but changes detected in the cache directory.";
+        "Previous cache size assessment existing, " +
+        "but changes have been detected in the cache directory.";
       _msg_info(
         _msg);
     }
