@@ -150,6 +150,9 @@ const
 const
   _file_hash =
     _common_module._file_hash;
+const
+  _input_files_auto_detect =
+    _common_module._input_files_auto_detect;
 // const
 //   _work_dir_setup =
 //     _common_module._work_dir_setup;
@@ -1154,7 +1157,7 @@ async function
               _msg,
               0);
             throw _error;
-	  }
+          }
           for ( _encoding_length of _encoding_dir_content ) {
             _work_dir =
               _path_join([
@@ -1206,32 +1209,7 @@ async function
                     _encoding_type,
                     _encoding_length,
                     _checkpoints);
-                // _file_info[
-                //   "lock"][
-                //     [_fingerprint][
-                //     _encoding_type][
-                //       _encoding_length] =
-                //   _lock_status;
-                // _is_checkpoint_user(
-                //   _file);
-                // _file_is_checkpoint_publish =
-                //   _is_checkpoint_user(
-                //     _file,
-                //     "publish");
-                // if () {
-                // }
-                // _file_info[
-                //   "publish"][
-                //     _encoding_type][
-                //       _encoding_length][
-                //         "namespace"] =
-                // 
-                // _file
               }
-              // else if ( _file.startsWith(
-              //             "checkpoint.publish.") ) {
-              //   if 
-              // }
             }
             _encoding_length =
               Number(
@@ -1278,6 +1256,10 @@ async function
                     _verify_status
                   };
               }
+              // _file_info[
+              //   "verify"][
+              //     _encoding_type] =
+              //   {};
             }
           }
         }
@@ -1454,6 +1436,7 @@ async function
 
 export {
   _evmfs_status,
+  _input_files_auto_detect,
   _stats_file,
   _stats_display
 };
@@ -1463,6 +1446,8 @@ export {
 // module.exports = {
 //   _evmfs_status:
 //     _evmfs_status,
+//   _input_files_auto_detect:
+//     _input_files_auto_detect,
 //   _stats_display:
 //     _stats_display,
 //   _stats_file:

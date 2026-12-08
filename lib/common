@@ -1758,6 +1758,71 @@ async function
 }
 
 function
+  _input_files_auto_detect() {
+  let
+    _input_files;
+  _input_files =
+    _get(
+      "input",
+      "files");
+  const
+    _target_command =
+      _get(
+        "target",
+        "command");
+  const
+    _target_key =
+      _get(
+        "target",
+        "key");
+  const
+    _target_value =
+      _get(
+        "target",
+        "value");
+  const
+    _command_args =
+      _get(
+        "command",
+        "args");
+  if ( _target_command === "publish" ||
+       _target_command === "status" ) {
+    if ( _target_key != "" ) {
+      _input_files.push(
+        _target_key);
+    }
+    if ( _target_value != "" ) {
+      _input_files.push(
+        _target_value);
+    }
+    _input_files =
+      _input_files.concat(
+        _command_args);
+    try {
+      _input_files =
+        _input_files_check(
+          _input_files);
+    }
+    catch(
+      _error) {
+      const
+        _msg =
+          "Error running '_input_files_check'.";
+      _msg_error(
+        _msg,
+        0);
+      _echo2(
+        _error);
+      throw _error;
+    }
+    _set(
+      "input",
+      "files",
+      _input_files);
+  }
+}
+
+function
   _method_object_check(
     _method_object) {
   let
@@ -2142,6 +2207,7 @@ export {
   _hash_get,
   _index_end_check,
   _input_data_check,
+  _input_files_auto_detect,
   _method_object_check,
   _msg_info_chunk_get,
   _msg_info_chunk_got,
@@ -2193,6 +2259,8 @@ export {
 //     _index_end_check,
 //   _input_data_check:
 //     _input_data_check,
+//   _input_files_auto_detect:
+//     _input_files_auto_detect,
 //   _method_object_check:
 //     _method_object_check,
 //   _namespace_check:
