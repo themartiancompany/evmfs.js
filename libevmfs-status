@@ -834,9 +834,12 @@ async function
     _global[
       "quiet"] =
       _quiet;
+    _size_total_mb =
+      _size_total /
+        1000000;
     _msg =
       "Cache directory's size is " +
-      `'${_size_total}' bytes. ` +
+      `'${_size_total}' bytes ('${_size_total_mb}' MB). ` +
       `writing size to '${_cache_size_path}' ` +
       `and status to '${_cache_status_path}'.`;
     _msg_info(
