@@ -803,7 +803,7 @@ async function
     if ( ! _cache_status_previous_exists ) {
       _msg =
         "No previous cache size assessment " +
-        "detected.";
+        `detected at path '${_cache_status_path}'.`;
       _msg_info(
         _msg);
     }
