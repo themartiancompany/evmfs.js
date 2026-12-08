@@ -1320,6 +1320,7 @@ async function
   let
     _cursor,
     _files_info,
+    _input_type,
     _msg,
     _stats_displayed,
     _uri;
