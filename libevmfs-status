@@ -663,6 +663,75 @@ function
 }
 
 function
+  _operation_type_check(
+    _operation_type) {
+  let
+    _operation,
+    _operation_type_get,
+    _operation_unknown;
+  const
+    _default =
+      "";
+  _operation_type_get =
+    false;
+  const
+    _operation_types = [
+      _default,
+      "index",
+      "lock",
+      "publish",
+      "verify"
+    ];
+  const
+    _operation_type_type =
+      typeof(
+        operation_type);
+  if ( _operation_type_type === "undefined" ) {
+    _msg =
+      "Operation type is undefined, " +
+      `setting default value '${_default}'.`;
+    _msg_info(
+      _msg);
+    _operation_type_get =
+      true;
+  }
+  else if ( _operation_type_type === "string" ) {
+    true;
+  }
+  else {
+    _msg =
+      "Operation type has type " +
+      `'${_operation_type_type}' but it should ` +
+      "have type 'string' and be one of the values " +
+      `'${_operation_types}'.`;
+    _msg_error(
+      _msg,
+      0);
+    throw _msg;
+  }
+  if ( _operation_type_get ) {
+    _operation_type =
+      _default;
+  }
+  _operation_unknown =
+    true;
+  for ( _operation of _operation_types ) {
+    if ( _operation === _operation_type ) {
+      _operation_unknown =
+        false;
+      break;
+    }
+  if ( _operation_unknown ) {
+    _msg =
+      `Unknown operation '${_operation_type}'`;
+    _msg_error(
+      _msg,
+      0);
+  }
+  return _operation_type;
+}
+
+function
   _is_checkpoint_user(
     _filename,
     _operation_type) {
@@ -672,31 +741,30 @@ function
     _op_unknown,
     _operation,
     _operation_type_get;
+  try {
+    _operation_type =
+      _operation_type_check(
+        _operation_type);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_operation_type_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
   _output =
     false;
-  const
-    _default =
-      "";
   const
     _operation_types = [
       "lock",
       "publish",
       "verify"
     ];
-  _operation_type_get =
-    false;
-  const
-    _operation_type_type =
-      typeof(
-        _operation_type);
-  if ( _operation_type_type === "undefined" ) {
-    _operation_type_get =
-      true;
-  }
-  if ( _operation_type_get ) {
-    _operation_type =
-      _default;
-  }
   if ( _operation_type === "" ) {
     for ( _op of _operation_types ) {
       if ( _filename.startsWith(
@@ -744,6 +812,34 @@ function
   return _output;
 }
 
+function
+  _checkpoints_user_extract(
+    _file,
+    _operation) {
+  _operation =
+    _operation_type_check(
+      _operation);
+  const
+    _file_is_checkpoint_publish =
+     _is_checkpoint_user(
+       _file,
+       "publish");
+  if ( _operation === "" ) {
+  }
+  _file_info[
+    "publish"][
+      _encoding_type][
+        _encoding_length][
+          "namespace"] =
+  
+}
+
+async function
+  _file_info_check(
+    _file_info) {
+  return _file_info;
+}
+
 async function
   _stats_display(
     _cache_dir,
@@ -764,6 +860,7 @@ async function
     _encoding_types_dir_exists,
     _file,
     _file_info,
+    _file_info_path,
     _file_path,
     _hash,
     _lock_status,
@@ -1022,8 +1119,21 @@ async function
                 _file);
               }
               else {
-                _is_checkpoint_user(
-                  _file);
+                // _is_checkpoint_user(
+                //   _file);
+                _file_is_checkpoint_publish =
+                  _is_checkpoint_user(
+                    _file,
+                    "publish");
+                if () {
+		}
+                _file_info[
+                  "publish"][
+                    _encoding_type][
+                      _encoding_length][
+                        "namespace"] =
+                
+                _file
               }
               // else if ( _file.startsWith(
               //             "checkpoint.publish.") ) {
@@ -1086,6 +1196,16 @@ async function
           0;
       }
     }
+    _file_info =
+      _file_info_check(
+        file_info);
+    _file_info_path =
+      _path_join([
+        _encoding_types_dir,
+        "info.json"]);
+    _file_write(
+      _file_info,
+      "info.json");
     _files_info.push(
       _file_info);
   }
