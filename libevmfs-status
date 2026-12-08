@@ -1140,9 +1140,21 @@ async function
               _encoding_types_dir,
               _encoding_type
             ]);
-          _encoding_dir_content =
-            await _ls(
-              _encoding_dir);
+          try {
+            _encoding_dir_content =
+              await _ls(
+                _encoding_dir);
+	  }
+          catch(
+            _error) {
+            _msg =
+              "Error reading the contents of " +
+              `'${_encoding_dir}'.`;
+            _msg_error(
+              _msg,
+              0);
+            throw _error;
+	  }
           for ( _encoding_length of _encoding_dir_content ) {
             _work_dir =
               _path_join([
