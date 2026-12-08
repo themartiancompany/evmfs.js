@@ -937,6 +937,18 @@ async function
           "chunks"][
             _encoding_type] =
           {};
+        _file_info[
+          "lock"][
+            _encoding_type] =
+          {};
+        _file_info[
+          "publish"][
+            _encoding_type] =
+          {};
+        _file_info[
+          "verify"][
+            _encoding_type] =
+          {};
         _encoding_dir =
           _path_join([
             _encoding_types_dir,
