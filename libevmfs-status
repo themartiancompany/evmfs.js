@@ -1052,7 +1052,7 @@ async function
         }
       }
     }
-    _echo(
+    _echo2(
       _file_info);
   }
   _text = [
