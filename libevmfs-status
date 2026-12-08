@@ -939,6 +939,7 @@ async function
     _input_uris) {
   let
     _cursor,
+    _msg,
     _uri;
   const
     _cache_dir_check_args = [
@@ -970,10 +971,13 @@ async function
   if ( _uris_amount < 1 ) {
     const
       _stats_display_args = [
+        _cache_dir
       ];
     try {
       _stats_displayed =
-        await _stats_display();
+        await _stats_display.apply(
+          null,
+          _stats_display_args);
     }
     catch(
       _error) {
@@ -982,6 +986,9 @@ async function
       _msg_error(
         _msg,
         0);
+      _echo2(
+        _error);
+      throw _error;
     }
   }
   for ( [ _index,
