@@ -933,6 +933,10 @@ async function
         _file_info[
           "encodings"].push(
           _encoding_type);
+        _file_info[
+          "chunks"][
+            _encoding_type] =
+          {};
         _encoding_dir =
           _path_join([
             _encoding_types_dir,
