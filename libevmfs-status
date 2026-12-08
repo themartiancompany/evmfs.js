@@ -790,8 +790,9 @@ async function
       "Evaluating cache directory size.";
     _msg_info(
       _msg);
-    _global =
-      _global_get();
+    const
+      _global =
+        _global_get();
     const
       _quiet =
         _global[
