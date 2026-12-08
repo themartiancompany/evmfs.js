@@ -1292,8 +1292,8 @@ async function
         _encoding_types_dir,
         "info.json"]);
     _file_write(
-      _file_info,
-      "info.json");
+      _file_info_path,
+      _file_info);
     _files_info.push(
       _file_info);
   }
