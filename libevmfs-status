@@ -563,7 +563,7 @@ async function
   for ( _encoding_length of _encoding_lengths ) {
     _encoding_dir =
       _path_join([
-        _encodings_dir,
+        _encoding_lengths_dir,
         _encoding_length
       ]);
     _chunks_prefix =
