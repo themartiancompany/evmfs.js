@@ -482,7 +482,8 @@ async function
         _cache_dir,
         _config_dir,
         _data_dir,
-        _input_uris
+        _input_files,
+        _input_uris,
       ];
     try {
       _return =

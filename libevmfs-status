@@ -1315,6 +1315,7 @@ async function
     _cache_dir,
     _config_dir,
     _data_dir,
+    _input_files,
     _input_uris) {
   let
     _cursor,
@@ -1373,7 +1374,11 @@ async function
   const
     _uris_amount =
       _input_uris.length;
-  if ( _uris_amount < 1 ) {
+  const
+    _files_amount =
+      _input_files.length;
+  if ( _uris_amount < 1 &&
+       _files_amount < 1 ) {
     const
       _stats_display_args = [
         _cache_dir,
@@ -1398,35 +1403,38 @@ async function
     }
     return _files_info;
   }
-  for ( [ _index,
-          _uri ] of _enumerate(
-                      _input_uris) ) {
-    _uri_is_file =
-      _file_exists(
-        _uri);
-    if ( _uri_is_file ) {
-      // _uri_type =
-      //   "file";
-      _stats_file_args = [
-        _uri,
-        _cache_dir
-      ];
-      try {
-        await _stats_file(
+  for ( _input_type of [ _input_files,
+                         _input_uris ] ) {
+    for ( [ _index,
+            _uri ] of _enumerate(
+                        _input_type) ) {
+      _uri_is_file =
+        _file_exists(
           _uri);
-      }
-      catch(
-        _error) {
-        _msg =
-          "Error running '_stats_file' with " +
-          "arguments:";
-        _msg_error(
-          _msg,
-          0);
-        _echo2(
-          _stats_file_args);
-        _echo2(
-          _error);
+      if ( _uri_is_file ) {
+        // _uri_type =
+        //   "file";
+        _stats_file_args = [
+          _uri,
+          _cache_dir
+        ];
+        try {
+          await _stats_file(
+            _uri);
+        }
+        catch(
+          _error) {
+          _msg =
+            "Error running '_stats_file' with " +
+            "arguments:";
+          _msg_error(
+            _msg,
+            0);
+          _echo2(
+            _stats_file_args);
+          _echo2(
+            _error);
+        }
       }
     }
   }
