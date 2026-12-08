@@ -533,6 +533,7 @@ async function
       "Total chunks:",
       `  ${_chunks_amount}`,
     ];
+  }
   if ( _file_exists(
          _publish_checkpoint_file) ) {
     _chunks_published =
@@ -682,7 +683,7 @@ function
     }
     _output =
       _file.startsWith(
-        `checkpoint.${_operation_type}.`)
+        `checkpoint.${_operation_type}.`);
   }
   else {
     _msg =
@@ -862,7 +863,7 @@ async function
                  `${_hash}.${_encoding_type}.`) ) {
             _chunks.append(
               _file);
-	    }
+            }
             else {
               _is_checkpoint_user(
                 _file);
