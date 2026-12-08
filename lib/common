@@ -2051,6 +2051,7 @@ export {
   _contract_get,
   _contract_setup,
   _contract_type_get,
+  _contracts_auto_detect,
   _encoding_type_check,
   _global_variables_common,
   _global_variables_evmfs_get,
@@ -2090,6 +2091,8 @@ export {
 //     _contract_setup,
 //   _contract_type_get:
 //     _contract_type_get,
+//   _contracts_auto_detect:
+//     _contracts_auto_detect,
 //   _encoding_type_check:
 //     _encoding_type_check,
 //   _hash_check:
