@@ -1087,7 +1087,7 @@ async function
     `Total percentage written:  ${_hashes.length}`
   ];
   for ( _msg of _text ) {
-    _echo(
+    _echo2(
       _msg);
   }
 }
