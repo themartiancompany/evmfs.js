@@ -666,6 +666,7 @@ function
   _operation_type_check(
     _operation_type) {
   let
+    _msg,
     _operation,
     _operation_type_get,
     _operation_unknown;
