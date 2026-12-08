@@ -266,6 +266,10 @@ function
     _call_auth =
       "n";
   }
+  else if ( _target_command === "" ) {
+    _call_auth =
+      "n";
+  }
   else {
     _msg =
       `Unknown command '${_target_command}'.`;
