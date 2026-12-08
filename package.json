@@ -67,12 +67,19 @@
       "evmfs.js.verify":
         "lib/verify" },
   "keywords": [
+    "evmfs",
     "dogeos",
     "opfs",
-    "evmfs",
+    "filesystem",
+    "ethereum-virtual-machine-file-system",
+    "ethereum",
+    "internet-protocol",
     "fs",
     "hip",
     "libevm",
+    "libevm-app",
+    "ethereum-git",
+    "evm-git",
     "crash-js",
     "themartiancompany",
     "ur"
