@@ -48,6 +48,11 @@ const
   _cat =
     _libcrash._cat;
 /* global
+     _dir_exists */
+const
+  _dir_exists =
+    _libcrash._dir_exists;
+/* global
      _du */
 const
   _du =
