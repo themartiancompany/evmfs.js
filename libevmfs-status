@@ -58,6 +58,11 @@ const
   _du =
     _libcrash._du;
 /* global
+     _echo */
+const
+  _echo =
+    _libcrash._echo;
+/* global
      _echo2 */
 const
   _echo2 =
@@ -1087,7 +1092,7 @@ async function
     `Total percentage written:  ${_hashes.length}`
   ];
   for ( _msg of _text ) {
-    _echo2(
+    _echo(
       _msg);
   }
 }
@@ -1101,6 +1106,7 @@ async function
   let
     _cursor,
     _msg,
+    _stats_displayed,
     _uri;
   const
     _cache_dir_check_args = [
