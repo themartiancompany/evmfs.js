@@ -844,10 +844,23 @@ async function
       `and status to '${_cache_status_path}'.`;
     _msg_info(
       _msg);
-    _file_write(
-      _cache_size_path,
-      String(
-        _size_total));
+    try {
+      _file_write(
+        _cache_size_path,
+        String(
+          _size_total));
+    }
+    catch(
+      _error) {
+      _msg =
+        "Error writing cache size.";
+      _msg_error(
+        _msg,
+        0);
+      _echo2(
+        _error);
+      throw _error;
+    }
     _file_write(
       _cache_status_path,
       _cache_dir_content_fingerprint);
