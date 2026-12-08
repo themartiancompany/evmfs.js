@@ -1324,7 +1324,8 @@ async function
     _input_type,
     _msg,
     _stats_displayed,
-    _uri;
+    _uri,
+    _uri_is_file;
   const
     _cache_dir_check_args = [
       _cache_dir,
