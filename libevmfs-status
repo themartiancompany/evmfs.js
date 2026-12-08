@@ -1286,7 +1286,7 @@ async function
     }
     _file_info =
       _file_info_check(
-        file_info);
+        _file_info);
     _file_info_path =
       _path_join([
         _encoding_types_dir,
