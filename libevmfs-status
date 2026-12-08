@@ -1207,7 +1207,7 @@ async function
                 //     _file,
                 //     "publish");
                 // if () {
-		// }
+                // }
                 // _file_info[
                 //   "publish"][
                 //     _encoding_type][
@@ -1247,7 +1247,7 @@ async function
                   "global":
                     _lock_status
                   };
-	      }
+              }
               if ( _publish_status !== null ) {
                 _file_info[
                   "publish"][
@@ -1294,7 +1294,8 @@ async function
         _file_info);
     _file_info_path =
       _path_join([
-        _encoding_types_dir,
+        _cache_dir,
+        _hash,
         "info.json"]);
     _file_write(
       _file_info_path,
