@@ -486,7 +486,7 @@ async function
         [];
     const
       _chunk_length =
-        _chunk_length[
+        _chunk_lengths[
           0];
     const
       _evmfs_status_args = [
