@@ -694,7 +694,7 @@ async function
       _encodings_dir =
         _path_join([
           _cache_dir,
-          _file_hash,
+          _sum,
           "publish"
       ]);
     const
