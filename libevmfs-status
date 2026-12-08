@@ -420,6 +420,7 @@ async function
     _encoding_length,
     _file_info,
     _file_info_keys,
+    _file_path,
     _lock_checkpoint_file,
     _line,
     _msg,
@@ -675,10 +676,19 @@ async function
       }
       else {
         if ( ! _chunk.startsWith(
-                 "checkpoint.") ) {
+                 "checkpoint.") &&
+             ! _chunk.startsWith(
+                 `${_hash}.list`) &&
+             ! _chunk.startsWith(
+                 `${_hash}.publish.json`) ) {
+          _file_path =
+            _path_join([
+              _encoding_dir,
+              _chunk
+            ]);
           _msg =
             "Found unexpected file " +
-            `'${_chunk}'.`;
+            `'${_file_path}'.`;
           _msg_warning(
             _msg);
 	}
