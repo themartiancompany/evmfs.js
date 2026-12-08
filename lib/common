@@ -201,6 +201,20 @@ function
     "dir",
     "");
   /* global
+       config_dir:
+         writable */
+  _set(
+    "config",
+    "dir",
+    "");
+  /* global
+       data_dir:
+         writable */
+  _set(
+    "data",
+    "dir",
+    "");
+  /* global
        fs_address:
          writable */
   _set(
@@ -2119,6 +2133,7 @@ export {
   _contract_setup,
   _contract_type_get,
   _contracts_auto_detect,
+  _data_dir_check,
   _encoding_type_check,
   _global_variables_common,
   _global_variables_evmfs_get,

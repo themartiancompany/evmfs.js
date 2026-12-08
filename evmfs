@@ -560,6 +560,14 @@ async function
       ".cache",
       "evmfs"]));
   _override_set(
+    "data",
+    "dir",
+    _path_join([
+      _homedir_get(),
+      ".local",
+      "share",
+      "evmfs"]));
+  _override_set(
     "rpc",
     "selection",
     "kirsh");
@@ -1074,7 +1082,9 @@ function
       `                    Call timeout:   ${call_timeout}`,
       `                  Parallel tasks:   ${tasks_parallel}`,
       `           Application options:`,
+      `         Configuration directory:   ${config_dir}`,
       `                 Cache directory:   ${cache_dir}`,
+      `      Application data directory:   ${data_dir}`,
     ]);
   for ( _line of _text ) {
     _msg_info(
