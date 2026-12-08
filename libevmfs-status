@@ -749,6 +749,7 @@ async function
     _encoding_dir,
     _encoding_dir_content,
     _encoding_dir_status_global_args,
+    _encoding_length,
     _encoding_type,
     _encoding_types_dir,
     _encoding_types_dir_content,
