@@ -478,12 +478,26 @@ async function
   }
   else if ( _target_command === "status" ) {
     const
+      _wallet_seeds = [
+        _wallet_seed
+      ];
+    const
+      _namespaces =
+        [];
+    const
+      _chunk_length =
+        _chunk_length[
+          0];
+    const
       _evmfs_status_args = [
         _cache_dir,
         _config_dir,
         _data_dir,
         _input_files,
         _input_uris,
+        _namespaces,
+        _wallet_seeds,
+        _chunk_length
       ];
     try {
       _return =
