@@ -91,6 +91,18 @@
          writable */
 
   /* global
+       cache_dir:
+         writable */
+
+  /* global
+       config_dir:
+         writable */
+
+  /* global
+       data_dir:
+         writable */
+
+  /* global
        call_method:
          writable */
 
@@ -108,10 +120,6 @@
 
   /* global
        lock_only:
-         writable */
-
-  /* global
-       cache_dir:
          writable */
 
   /* global
