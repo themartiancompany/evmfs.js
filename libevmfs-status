@@ -973,6 +973,8 @@ async function
               _error);
             throw _error;
           }
+          _chunks =
+            [];
           for ( _file of _work_dir ) {
             if ( _file.startsWith(
                  `${_hash}.${_encoding_type}.`) ) {
