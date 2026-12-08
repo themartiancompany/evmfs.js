@@ -651,7 +651,7 @@ function
        _value =
          null;
     }
-    _output.append(
+    _output.push(
       _value);
   }
   return _output;
@@ -975,7 +975,7 @@ async function
           for ( _file of _work_dir ) {
             if ( _file.startsWith(
                  `${_hash}.${_encoding_type}.`) ) {
-            _chunks.append(
+            _chunks.push(
               _file);
             }
             else {
