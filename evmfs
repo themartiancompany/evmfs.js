@@ -573,6 +573,9 @@ async function
     _msg_error(
       _msg,
       0);
+    _echo2(
+      _error);
+    throw _error;
   }
   _override_set(
     "encoding",
@@ -589,6 +592,8 @@ async function
     _msg_error(
       _msg,
       0);
+    _echo2(
+      _error);
     throw _msg;
   }
   _override_set(
@@ -599,7 +604,21 @@ async function
     "wallet",
     "name",
     "default");
-  _call_timeout_auto_detect();
+  try {
+    _call_timeout_auto_detect();
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error auto-detecting " +
+      "call timeout variable.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
   _override_set(
     "checksum",
     "type",
@@ -623,6 +642,8 @@ async function
     _msg_error(
       _msg,
       0);
+    _echo2(
+      _error);
     throw _error;
   }
   try {
@@ -636,6 +657,8 @@ async function
     _msg_error(
       _msg,
       0);
+    _echo2(
+      _error);
     throw _error;
   }
   try {
@@ -644,10 +667,12 @@ async function
   catch(
     _error) {
     _msg =
-      "Error detecting input file.";
+      "Error auto-detecting input file.";
     _msg_error(
       _msg,
       0);
+    _echo2(
+      _error);
     throw _error;
   }
   try { 
@@ -656,10 +681,12 @@ async function
   catch(
     _error) {
     _msg =
-      "Error detecting output file.";
+      "Error auto-detecting output file.";
     _msg_error(
       _msg,
       0);
+    _echo2(
+      _error);
     throw _error;
   }
   const
@@ -679,6 +706,8 @@ async function
     _msg_error(
       _msg,
       0);
+    _echo2(
+      _error);
     throw _error;
   }
   try {
@@ -691,6 +720,8 @@ async function
     _msg_error(
       _msg,
       0);
+    _echo2(
+      _error);
     throw _error;
   }
   const
@@ -750,6 +781,9 @@ async function
     _msg_error(
       _msg,
       0);
+    _echo2(
+      _error);
+    throw _error;
   }
 }
 
