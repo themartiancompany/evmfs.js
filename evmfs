@@ -1178,40 +1178,42 @@ async function
       _error);
     throw _error;
   }
-  const
-    _results_type =
-      typeof(
-        _results);
-  if ( _results_type == "bigint" ) {
-    _echo(
-      _results.toString());
-  }
-  else if ( _results_type == "string" ) {
-    _echo(
-      _results);
-  }
-  else if ( _results_type == "object" ) {
-    for ( _result of _results ) {
+  if ( target_command !== "status" ) {
+    const
+      _results_type =
+        typeof(
+          _results);
+    if ( _results_type == "bigint" ) {
       _echo(
-        _result);
+        _results.toString());
     }
-  }
-  else if ( _results_type == "undefined" ) {
-    _msg =
-      `No results.`;
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
-  }
-  else {
-    _msg =
-      "Error retrieving results for command. " +
-      `Type of return: '${_results_type}'.`;
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
+    else if ( _results_type == "string" ) {
+      _echo(
+        _results);
+    }
+    else if ( _results_type == "object" ) {
+      for ( _result of _results ) {
+        _echo(
+          _result);
+      }
+    }
+    else if ( _results_type == "undefined" ) {
+      _msg =
+        `No results.`;
+      _msg_error(
+        _msg,
+        0);
+      throw _msg;
+    }
+    else {
+      _msg =
+        "Error retrieving results for command. " +
+        `Type of return: '${_results_type}'.`;
+      _msg_error(
+        _msg,
+        0);
+      throw _msg;
+    }
   }
 }
 
