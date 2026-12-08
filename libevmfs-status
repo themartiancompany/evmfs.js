@@ -1331,7 +1331,10 @@ async function
     _config_dir,
     _data_dir,
     _input_files,
-    _input_uris) {
+    _input_uris,
+    _namespaces,
+    _wallet_seeds,
+    _chunk_length) {
   let
     _cursor,
     _files_info,
@@ -1437,8 +1440,8 @@ async function
         _stats_file_args = [
           _uri,
           _cache_dir,
-          "",
-          [],
+          _chunk_length,
+          _namespaces,
           _wallet_seeds
         ];
         try {
