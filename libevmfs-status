@@ -1324,6 +1324,7 @@ async function
     _input_type,
     _msg,
     _stats_displayed,
+    _stats_file_args,
     _uri,
     _uri_is_file;
   const
