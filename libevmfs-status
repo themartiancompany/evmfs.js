@@ -383,6 +383,10 @@ async function
   _file_info_read(
     _cache_dir,
     _hash) {
+  let
+    _file_info;
+  _file_info =
+    {};
   const 
     _file_info_path =
       _path_join([
@@ -398,10 +402,6 @@ async function
     _file_info =
       _json_read(
         _file_info_path);
-  }
-  else {
-    _file_info =
-      {};
   }
   return _file_info;
 }
