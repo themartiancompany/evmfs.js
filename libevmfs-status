@@ -1057,6 +1057,24 @@ async function
           }
         }
       }
+      _download_dir =
+        _path_join([
+          _cache_dir,
+          _hash,
+          "get" 
+        ]);
+      _download_dir_exists =
+        _dir_exists(
+          _download_dir);
+      if ( _download_dir_exists ) {
+        _file_info[
+          "get"] =
+          {};
+        _file_info[
+          "get"][
+            "current"] =
+          0;
+      }
     }
     _echo2(
       _file_info);
