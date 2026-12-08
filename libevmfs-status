@@ -148,6 +148,9 @@ const
   _data_dir_check =
     _common_module._data_dir_check;
 const
+  _encoding_type_check =
+    _common_module._encoding_type_check;
+const
   _file_hash =
     _common_module._file_hash;
 const
