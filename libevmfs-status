@@ -488,7 +488,7 @@ async function
     _encoding_type_check_args = [
       _encoding_type,
       _cache_dir,
-      _sum
+      _hash
     ];
   try {
     _encoding_type =
