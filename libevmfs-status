@@ -43,6 +43,11 @@ const
     await import(
       "libcrash-js");
 /* global
+     _basename */
+const
+  _basename =
+    _libcrash._basename;
+/* global
      _cat */
 const
   _cat =
