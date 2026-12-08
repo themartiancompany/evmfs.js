@@ -475,7 +475,7 @@ async function
   }
   const
     _hash =
-      _file_hash(
+      await _file_hash(
         _uri);
   const
     _publish_dir =
