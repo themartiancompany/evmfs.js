@@ -869,6 +869,8 @@ function
 function
   _file_info_update(
     _file_info,
+    _encoding_type,
+    _encoding_length,
     _checkpoints) {
   let
     _operation;
@@ -882,10 +884,17 @@ function
         _checkpoints[
           _fingerprint]);
     for ( _operation of _operations ) {
-    _file_info[
-      ""][
-      ];
+      _file_info[
+        _operation][
+          _encoding_type][
+            _encoding_length][
+              _fingerprint] =
+        _checkpoints[
+          _fingerprint][
+            _operation];
+    }
   }
+  return _file_info;
 }
 
 async function
@@ -1173,6 +1182,9 @@ async function
                     "") {
                 _file_info =
                   _file_info_update(
+                    _file_info,
+                    _encoding_type,
+                    _encoding_length,
                     _checkpoints);
                 // _file_info[
                 //   "lock"][
