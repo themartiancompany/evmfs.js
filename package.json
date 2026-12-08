@@ -123,27 +123,29 @@
     "encoding-tools":
       "0.0.36",
     "evm-contracts-tools":
-      "0.0.90",
+      "0.0.91",
     "evm-wallet":
-      "npm:evm-wallet.js@^0.0.109",
+      "npm:evm-wallet.js@^0.0.110",
     "evmfs-contracts":
       "0.0.9",
     "libevm":
-      "0.0.60",
+      "0.0.61",
     "senzacoreutils":
       "1.0.13",
+    "ws":
+      "^8.23.1",
     "yargs":
       "18.0.0"
   },
   "overrides": {
     "evm-contracts-tools":
-      "0.0.90",
+      "0.0.91",
     "evm-wallet":
-      "npm:evm-wallet.js@^0.0.109",
+      "npm:evm-wallet.js@^0.0.110",
     "libcrash-js":
       "npm:crash-js@^1000000000000037.1000000000000001.1000000000000001",
     "libevm":
-      "0.0.60",
+      "0.0.61",
     "minimatch":
       "^11.0.4"
   },

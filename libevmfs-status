@@ -625,7 +625,8 @@ function
   let
     _output,
     _operation,
-    _operation_type_get;
+    _operation_type_get,
+    _op_unknown;
   _output =
     false;
   const
@@ -682,7 +683,6 @@ function
     _output =
       _file.startsWith(
         `checkpoint.${_operation_type}.`)
-
   }
   else {
     _msg =
@@ -866,11 +866,11 @@ async function
             else {
               _is_checkpoint_user(
                 _file);
-	    }
+            }
             // else if ( _file.startsWith(
             //             "checkpoint.publish.") ) {
             //   if 
-	    // }
+            // }
           }
           _encoding_length =
             Number(
