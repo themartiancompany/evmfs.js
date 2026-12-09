@@ -132,6 +132,11 @@ const
 const
   _set =
     _libcrash._set;
+/* global
+     _verbose_check */
+const
+  _verbose_check =
+    _libcrash._verbose_check;
 const
   _common_module =
     await import(
@@ -650,7 +655,8 @@ async function
     _index_end,
     _chunks_files_paths,
     _chunk_length,
-    _percentage) {
+    _percentage,
+    _verbose) {
   let
     _msg;
   const
@@ -678,6 +684,15 @@ async function
   }
   const
     _price_gas_get_args = [
+      _target_network,
+      _api_key_path,
+      _display_unit,
+      _wallet_seed,
+      _target_address,
+      _output_type,
+      _output_file,
+      _retries_max,
+      _verbose
     ];
   try {
     _price_gas =
@@ -753,7 +768,8 @@ async function
     _chunk_lengths,
     _tasks_parallel,
     _cache_dir,
-    _input_files) {
+    _input_files,
+    _verbose) {
   let
     _checkpoint_file_exists,
     _checkpoint_file_path,
@@ -792,6 +808,22 @@ async function
     _verify_skip,
     _work_dir_setup_args,
     _work_dir;
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
   const
     _global =
       _global_get();
@@ -1151,7 +1183,8 @@ async function
         _index_start,
         _index_end,
         _chunks_files_paths,
-        _chunk_length
+        _chunk_length,
+        _verbose
       ];
       try {
         _cost_evaluation =
@@ -1446,6 +1479,7 @@ export {
   _check_module,
   _chunk_lengths_auto_detect,
   _common_module,
+  _cost_evaluate,
   _encoding_type_check,
   _encoding_skip_check,
   _evmfs_publish,
@@ -1463,12 +1497,14 @@ export {
 // Common JS exports
 
 // module.exports = {
+//   _check_module:
+//     _check_module,
 //   _chunk_lengths_auto_detect:
 //     _chunk_lengths_auto_detect,
 //   _common_module:
 //     _common_module,
-//   _check_module:
-//     _check_module,
+//   _cost_evaluate:
+//     _cost_evaluate,
 //   _deployments_dir_auto_detect:
 //     _deployments_dir_auto_detect,
 //   _encoding_skip_check:
