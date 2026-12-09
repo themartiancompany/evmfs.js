@@ -629,6 +629,104 @@ function
   return _lock_only;
 }
 
+function
+  _cost_coefficient_get(
+    _chunk_length) {
+  // TODO
+  const
+    _coefficient =
+      _chunk_length;
+  return _coefficient;
+}
+
+async function
+  _cost_evaluate(
+    _retries_max,
+    _call_timeout,
+    _wallet_seed,
+    _api_key_path,
+    _target_network,
+    _index_start,
+    _index_end,
+    _chunks_files_paths,
+    _chunk_length,
+    _percentage) {
+  let
+    _msg;
+  const
+    _balance_get_args = [
+    ];
+  try {
+    _balance =
+      _balance_get.apply(
+        null,
+        _balance_get_args);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_balance_get' " +
+      "with arguments:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _balance_get_args);
+    _echo2(
+      _error);
+    throw _error;
+  }
+  const
+    _price_gas_get_args = [
+    ];
+  try {
+    _price_gas =
+      _price_gas_get.apply(
+        null,
+        _price_gas_get_args);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_price_gas_get' " +
+      "with arguments:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _price_gas_get_args);
+    _echo2(
+      _error);
+    throw _error;
+  }
+  const
+    _cost_coefficient =
+      _cost_coefficient_get(
+        _chunk_length);
+  const
+    _cost_projected =
+      _price_gas * _cost_coefficient;
+  const
+    _threshold =
+      ( _balance * percentage ) /
+        100;
+  if ( _threshold < _cost_projected ) {
+    _msg =
+      `Projected cost '${_cost_projected}' ` +
+      `exceeds threshold '${_threshold}', ` +
+      `${_percentage}% of balance '${_balance}'.`;
+    _msg_error(
+      _msg,
+      0);
+    throw _msg;
+  }
+  const
+    _output = [
+
+    ];
+  return _output;
+}
+
 async function
   _evmfs_publish(
     _fs_address,
@@ -670,6 +768,7 @@ async function
     _chunks_publish_args,
     _chunks_total,
     _chunks_unverified,
+    _cost_evaluate_args,
     _cursor,
     _file,
     _file_size,
@@ -1042,6 +1141,37 @@ async function
           _chunks_files_paths.slice(
             _index_start,
             _index_end + 1);
+      }
+      _cost_evaluate_args = [
+        _retries_max,
+        _call_timeout,
+        _wallet_seed,
+        _api_key_path,
+        _target_network,
+        _index_start,
+        _index_end,
+        _chunks_files_paths,
+        _chunk_length
+      ];
+      try {
+        _cost_evaluation =
+          await _cost_evaluate.apply(
+            null,
+            _cost_evaluate_args);
+      }
+      catch(
+        _error) {
+        _msg =
+          "Error running '_cost_evaluate' " +
+          "with arguments:";
+        _msg_error(
+          _msg,
+          0);
+        _echo2(
+          _cost_evaluate_args);
+        _echo2(
+          _error);
+        throw _error;
       }
       _chunks_publish_args = [
         _retries_max,
